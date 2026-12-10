@@ -11,6 +11,9 @@
 </head>
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <button id="motion-toggle" type="button" aria-label="Pause / lecture des animations" title="Animations"><i class="bx bx-pause"></i></button>
 
     <header class="header">
         <a href="#home" class="logo">
@@ -23,8 +26,6 @@
             <a href="#home" data-i18n="nav_home">Accueil</a>
             <a href="#about" data-i18n="nav_about">À propos</a>
             <a href="#services" data-i18n="nav_services">Services</a>
-            <a href="#dev" data-i18n="nav_dev">Développement</a>
-            <a href="#skills" data-i18n="nav_skills">Compétences</a>
             <a href="#projects" data-i18n="nav_projects">Projets</a>
             <a href="#contact" class="nav-contact" data-i18n="nav_contact">Contact</a>
         </nav>
@@ -56,9 +57,8 @@
         <div class="home-content">
             <h1 data-i18n="home_title">Bienvenue sur mon <span>Portfolio</span></h1>
             <h3 data-i18n="home_subtitle"><span>LS4YEDTECH</span> · Technicien polyvalent</h3>
-            <p data-i18n="home_desc">Technicien basé à Lomé (Togo) : maintenance informatique, réseaux et Wi-Fi, fibre optique, vidéosurveillance, électricité bâtiment et énergie solaire.</p>
-
-            <a href="#dev" class="hero-dev" data-i18n="hero_dev">Je conçois aussi des applications Android, de l'automatisation et des scripts Linux →</a>
+            <p class="typed-line"><span id="typed"></span><i class="caret"></i></p>
+            <p data-i18n="home_desc">Technicien basé à Lomé, au Togo.</p>
 
             <div class="social-icons">
                 <a href="https://github.com/Ls4yed" target="_blank" aria-label="GitHub"><i class="bx bxl-github"></i></a>
@@ -80,7 +80,16 @@
 
     <section class="about" id="about">
         <div class="about-img">
-            <img src="image.jpg" alt="À propos de El-sayed">
+            <div class="cube-scene" aria-hidden="true">
+                <div class="cube">
+                    <div class="f1"><i class="bx bx-desktop"></i></div>
+                    <div class="f2"><i class="bx bx-network-chart"></i></div>
+                    <div class="f3"><i class="bx bx-broadcast"></i></div>
+                    <div class="f4"><i class="bx bx-cctv"></i></div>
+                    <div class="f5"><i class="bx bx-bolt-circle"></i></div>
+                    <div class="f6"><i class="bx bx-sun"></i></div>
+                </div>
+            </div>
         </div>
 
         <div class="about-content">
@@ -97,7 +106,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <i class="bx bx-desktop"></i>
+                    <div class="icon3d" data-icon="bx-desktop" data-front="#ffffff"></div>
                     <h4 data-i18n="srv1_title">Informatique & Maintenance</h4>
                     <p data-i18n="srv1_desc">Maintenance matérielle et logicielle, diagnostic et dépannage, installation de Windows et Linux.</p>
                 </div>
@@ -105,7 +114,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <i class="bx bx-network-chart"></i>
+                    <div class="icon3d" data-icon="bx-network-chart" data-front="#ffffff"></div>
                     <h4 data-i18n="srv2_title">Réseaux & Wi-Fi</h4>
                     <p data-i18n="srv2_desc">Réseaux locaux, routeurs et points d'accès Wi-Fi, équipements Ubiquiti, MikroTik et TP-Link.</p>
                 </div>
@@ -113,7 +122,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <i class="bx bx-broadcast"></i>
+                    <div class="icon3d" data-icon="bx-broadcast" data-front="#ffffff"></div>
                     <h4 data-i18n="srv3_title">Télécoms & Fibre Optique</h4>
                     <p data-i18n="srv3_desc">Préparation et raccordement de fibres, soudure par fusion, notions FTTH.</p>
                 </div>
@@ -121,7 +130,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <i class="bx bx-cctv"></i>
+                    <div class="icon3d" data-icon="bx-cctv" data-front="#ffffff"></div>
                     <h4 data-i18n="srv4_title">Sécurité Électronique</h4>
                     <p data-i18n="srv4_desc">Vidéosurveillance (IP, analogique, DVR/NVR, PTZ), contrôle d'accès, biométrie, clôtures électriques.</p>
                 </div>
@@ -129,7 +138,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <i class="bx bx-bolt-circle"></i>
+                    <div class="icon3d" data-icon="bx-bolt-circle" data-front="#ffffff"></div>
                     <h4 data-i18n="srv5_title">Électricité Bâtiment</h4>
                     <p data-i18n="srv5_desc">Installations électriques du bâtiment, câblage et raccordements.</p>
                 </div>
@@ -137,7 +146,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <i class="bx bx-sun"></i>
+                    <div class="icon3d" data-icon="bx-sun" data-front="#ffffff"></div>
                     <h4 data-i18n="srv6_title">Énergie Photovoltaïque</h4>
                     <p data-i18n="srv6_desc">Panneaux solaires, onduleurs, batteries et installations photovoltaïques.</p>
                 </div>
@@ -148,74 +157,63 @@
 
     <section class="dev" id="dev">
         <h2 class="heading" data-i18n="dev_title">Développement & <span>Automatisation</span></h2>
-        <p class="section-intro" data-i18n="dev_intro">En parallèle de mes activités techniques, je conçois et expérimente des projets numériques : applications Android, automatisation et scripts Linux.</p>
+        <p class="section-intro" data-i18n="dev_intro">Mes projets personnels autour d'Android et de Linux.</p>
         <div class="dev-grid">
             <div class="dev-card">
-                <span class="icon3d"><i class="bx bxl-android"></i></span>
+                <div class="icon3d" data-icon="bxl-android"></div>
                 <h3 data-i18n="dv1_t">Applications Android</h3>
                 <p data-i18n="dv1_d">Conception, prototypes et tests d'applications Android, avec Kotlin et Flutter.</p>
             </div>
             <div class="dev-card">
-                <span class="icon3d"><i class="bx bx-bot"></i></span>
+                <div class="icon3d" data-icon="bx-bot"></div>
                 <h3 data-i18n="dv2_t">Automatisation Android</h3>
                 <p data-i18n="dv2_d">Mise en place de tâches et de scénarios automatisés sur Android.</p>
             </div>
             <div class="dev-card">
-                <span class="icon3d"><i class="bx bx-terminal"></i></span>
+                <div class="icon3d" data-icon="bx-terminal"></div>
                 <h3 data-i18n="dv3_t">Scripts Linux</h3>
                 <p data-i18n="dv3_d">Création et utilisation de scripts Shell pour automatiser des tâches sous Linux.</p>
             </div>
         </div>
     </section>
 
-    <section class="skills" id="skills">
-        <h2 class="heading" data-i18n="skills_title">Mes <span>Compétences</span></h2>
-        <h3 class="skills-title" data-i18n="sk_a">Équipements & systèmes</h3>
-        <ul class="chips">
-            <li>Windows 10 / 11</li><li>Linux Mint</li><li>LAN / Wi-Fi</li><li>Ubiquiti</li><li>MikroTik</li><li>TP-Link</li><li>Fibre optique</li><li>Caméras IP, DVR, NVR</li>
-        </ul>
-        <h3 class="skills-title" data-i18n="sk_b">Projets numériques</h3>
-        <ul class="chips">
-            <li>Android</li><li>Kotlin</li><li>Flutter</li><li>Shell Script</li>
-        </ul>
-    </section>
 
     <section class="projects" id="projects">
         <h2 class="heading" data-i18n="projects_title">Mes <span>Projets</span></h2>
 
         <div class="projects-box">
             <div class="project-card">
-                <div class="project-visual" data-img="project1.png" data-alt="Diagnostic et réparation PC"><span class="icon3d"><i class="bx bx-chip"></i></span></div>
+                <div class="project-visual" data-img="project1.png" data-alt="Diagnostic et réparation PC"><div class="icon3d" data-icon="bx-chip"></div></div>
                 <h3 data-i18n="proj1_title">Diagnostic & Réparation PC</h3>
                 <p data-i18n="proj1_desc">Identification et résolution de pannes matérielles sur des ordinateurs de bureau et portables : remplacement de composants, nettoyage, tests de stabilité.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project2.png" data-alt="Installation Windows & Linux"><span class="icon3d"><i class="bx bxl-tux"></i></span></div>
+                <div class="project-visual" data-img="project2.png" data-alt="Installation Windows & Linux"><div class="icon3d" data-icon="bxl-tux"></div></div>
                 <h3 data-i18n="proj2_title">Installation OS Windows & Linux</h3>
                 <p data-i18n="proj2_desc">Installation et configuration complète de systèmes d'exploitation Windows 10/11 et distributions Linux, partitionnement de disque et paramétrage post-installation.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project3.png" data-alt="Câblage réseau RJ45"><span class="icon3d"><i class="bx bx-plug"></i></span></div>
+                <div class="project-visual" data-img="project3.png" data-alt="Câblage réseau RJ45"><div class="icon3d" data-icon="bx-plug"></div></div>
                 <h3 data-i18n="proj3_title">Câblage Réseau RJ45</h3>
                 <p data-i18n="proj3_desc">Réalisation de câbles réseau droits et croisés RJ45, raccordement de prises murales et test de continuité avec un testeur de câble réseau.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project4.png" data-alt="Configuration réseau local"><span class="icon3d"><i class="bx bx-network-chart"></i></span></div>
+                <div class="project-visual" data-img="project4.png" data-alt="Configuration réseau local"><div class="icon3d" data-icon="bx-network-chart"></div></div>
                 <h3 data-i18n="proj4_title">Configuration Réseau Local (LAN)</h3>
                 <p data-i18n="proj4_desc">Mise en place d'un réseau local : configuration des adresses IP, connexion de plusieurs postes, partage de ressources et test de connectivité avec les commandes réseau de base.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project5.png" data-alt="Fibre optique"><span class="icon3d"><i class="bx bx-broadcast"></i></span></div>
+                <div class="project-visual" data-img="project5.png" data-alt="Fibre optique"><div class="icon3d" data-icon="bx-broadcast"></div></div>
                 <h3 data-i18n="proj5_title">Fibre Optique</h3>
                 <p data-i18n="proj5_desc">Types de fibres, connecteurs, raccordement et mesures de puissance optique.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project6.png" data-alt="Portfolio Web"><span class="icon3d"><i class="bx bx-code-alt"></i></span></div>
+                <div class="project-visual" data-img="project6.png" data-alt="Portfolio Web"><div class="icon3d" data-icon="bx-code-alt"></div></div>
                 <h3 data-i18n="proj6_title">Portfolio Web Personnel</h3>
                 <p data-i18n="proj6_desc">Conception et développement de ce portfolio en HTML, CSS et JavaScript pour présenter mon parcours, mes compétences techniques et mes réalisations.</p>
             </div>
@@ -287,20 +285,6 @@
     </section>
 
     <footer class="footer">
-        <div class="social-icons">
-            <a href="https://github.com/Ls4yed" target="_blank" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-            <a href="https://www.linkedin.com/in/el-sayed-gbadamassi-44b7b0409/" target="_blank" aria-label="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
-            <a href="https://wa.me/22870146962" target="_blank" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
-            <a href="https://x.com/Ls4yed" target="_blank" aria-label="Twitter/X"><i class="bx bxl-twitter"></i></a>
-        </div>
-
-        <ul class="list">
-            <li><a href="#services" data-i18n="nav_services">Services</a></li>
-            <li><a href="#about" data-i18n="nav_about">À propos</a></li>
-            <li><a href="#projects" data-i18n="nav_projects">Projets</a></li>
-            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-        </ul>
-
         <p class="copyright" data-i18n="footer_copy">© 2026 LS4YEDTECH · G. El-sayed | Tous droits réservés</p>
     </footer>
 

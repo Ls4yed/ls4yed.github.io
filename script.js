@@ -5,6 +5,10 @@
 // ==========================================================================
 const SHOW_PROJECT_IMAGES = false;
 
+// Animations : true = actives (le bouton en bas à gauche du site permet de les mettre en pause)
+let motion = true;
+try { motion = localStorage.getItem('motion') !== 'off'; } catch (e) {}
+
 // ==========================================================================
 // MENU MOBILE
 // ==========================================================================
@@ -31,7 +35,7 @@ const translations = {
     fr: {
         nav_home: "Accueil",
         nav_about: "À propos",
-        nav_services: "Services",
+        nav_services: "Domaines",
         nav_projects: "Projets",
         nav_contact: "Contact",
         dv3_d: "Création et utilisation de scripts Shell pour automatiser des tâches sous Linux.",
@@ -40,7 +44,7 @@ const translations = {
         dv2_t: "Automatisation Android",
         dv1_d: "Conception, prototypes et tests d'applications Android, avec Kotlin et Flutter.",
         dv1_t: "Applications Android",
-        dev_intro: "En parallèle de mes activités techniques, je conçois et expérimente des projets numériques : applications Android, automatisation et scripts Linux.",
+        dev_intro: "Mes projets personnels autour d'Android et de Linux.",
         dev_title: "Développement & <span>Automatisation</span>",
         btn_work: "Mes réalisations",
         hero_dev: "Je conçois aussi des applications Android, de l'automatisation et des scripts Linux →",
@@ -60,7 +64,7 @@ const translations = {
         nav_skills: "Compétences",
         home_title: "Bienvenue sur mon <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Technicien polyvalent",
-        home_desc: "Technicien basé à Lomé (Togo) : maintenance informatique, réseaux et Wi-Fi, fibre optique, vidéosurveillance, électricité bâtiment et énergie solaire.",
+        home_desc: "Technicien basé à Lomé, au Togo.",
         btn_hire: "M'embaucher",
         about_title: "À propos de <span>Moi</span>",
         about_title_span: "Moi",
@@ -97,14 +101,14 @@ const translations = {
         footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | Tous droits réservés",
         stats_title_span: "Site",
         stats_day: "Hier",
-        stats_week: "7 derniers jours",
-        stats_month: "Ce mois-ci",
-        stats_total: "Total"
+        stats_week: "7 jours",
+        stats_month: "Ce mois",
+        stats_total: "Total",
     },
     en: {
         nav_home: "Home",
         nav_about: "About",
-        nav_services: "Services",
+        nav_services: "Expertise",
         nav_projects: "Projects",
         nav_contact: "Contact",
         dv3_d: "Writing and using Shell scripts to automate tasks on Linux.",
@@ -113,7 +117,7 @@ const translations = {
         dv2_t: "Android Automation",
         dv1_d: "Design, prototypes and testing of Android apps, with Kotlin and Flutter.",
         dv1_t: "Android Apps",
-        dev_intro: "Alongside my technical work, I design and experiment with digital projects: Android apps, automation and Linux scripts.",
+        dev_intro: "My personal projects around Android and Linux.",
         dev_title: "Development & <span>Automation</span>",
         btn_work: "My work",
         hero_dev: "I also build Android apps, automation and Linux scripts →",
@@ -133,7 +137,7 @@ const translations = {
         nav_skills: "Skills",
         home_title: "Welcome to my <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Versatile technician",
-        home_desc: "Technician based in Lomé (Togo): IT maintenance, networks and Wi-Fi, fiber optics, CCTV, building electrical work and solar energy.",
+        home_desc: "Technician based in Lomé, Togo.",
         btn_hire: "Hire Me",
         about_title: "About <span>Me</span>",
         about_title_span: "Me",
@@ -169,15 +173,15 @@ const translations = {
         footer_faq: "FAQ",
         footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | All Rights Reserved",
         stats_title_span: "Statistics",
-        stats_day: "Last day",
-        stats_week: "Last week",
+        stats_day: "Yesterday",
+        stats_week: "7 days",
         stats_month: "This month",
-        stats_total: "Total"
+        stats_total: "Total",
     },
     de: {
         nav_home: "Startseite",
         nav_about: "Über mich",
-        nav_services: "Leistungen",
+        nav_services: "Bereiche",
         nav_projects: "Projekte",
         nav_contact: "Kontakt",
         dv3_d: "Erstellen und Nutzen von Shell-Skripten zur Automatisierung unter Linux.",
@@ -186,7 +190,7 @@ const translations = {
         dv2_t: "Android-Automatisierung",
         dv1_d: "Entwurf, Prototypen und Tests von Android-Apps mit Kotlin und Flutter.",
         dv1_t: "Android-Apps",
-        dev_intro: "Neben meiner technischen Arbeit entwerfe und erprobe ich digitale Projekte: Android-Apps, Automatisierung und Linux-Skripte.",
+        dev_intro: "Meine persönlichen Projekte rund um Android und Linux.",
         dev_title: "Entwicklung & <span>Automatisierung</span>",
         btn_work: "Meine Arbeiten",
         hero_dev: "Ich entwickle auch Android-Apps, Automatisierungen und Linux-Skripte →",
@@ -206,7 +210,7 @@ const translations = {
         nav_skills: "Kompetenzen",
         home_title: "Willkommen in meinem <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Vielseitiger Techniker",
-        home_desc: "Techniker in Lomé (Togo): IT-Wartung, Netzwerke und WLAN, Glasfaser, Videoüberwachung, Gebäudeelektrik und Solarenergie.",
+        home_desc: "Techniker in Lomé, Togo.",
         btn_hire: "Einstellen",
         about_title: "Über <span>mich</span>",
         about_title_span: "mich",
@@ -242,10 +246,10 @@ const translations = {
         footer_faq: "FAQ",
         footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | Alle Rechte vorbehalten",
         stats_title_span: "Statistiken",
-        stats_day: "Letzter Tag",
-        stats_week: "Letzte Woche",
-        stats_month: "Diesen Monat",
-        stats_total: "Gesamt"
+        stats_day: "Gestern",
+        stats_week: "7 Tage",
+        stats_month: "Dieser Monat",
+        stats_total: "Gesamt",
     }
 };
 
@@ -343,10 +347,10 @@ async function fetchStats() {
         fetchCount()                          // Total
     ]);
 
-    document.getElementById('visitors-day').textContent = day;
-    document.getElementById('visitors-week').textContent = week;
-    document.getElementById('visitors-month').textContent = month;
-    document.getElementById('visitors-total').textContent = total;
+    countUp('visitors-day', day);
+    countUp('visitors-week', week);
+    countUp('visitors-month', month);
+    countUp('visitors-total', total);
 }
 
 // Lancer au chargement et actualiser toutes les 5 minutes
@@ -412,16 +416,91 @@ if (SHOW_PROJECT_IMAGES) {
 }
 
 // ==========================================================================
-// ARRIÈRE-PLAN ANIMÉ : réseau de points reliés (thème réseaux)
+// ICÔNES 3D : empilement de couches (volume) qui se balance en continu
+// ==========================================================================
+document.querySelectorAll('.icon3d').forEach(el => {
+    const ic = el.dataset.icon, front = el.dataset.front || '#ffa869';
+    const layers = Array.from({ length: 9 }, (_, k) =>
+        `<i class="bx ${ic}" style="transform:translateZ(${-k * 1.5}px);color:color-mix(in srgb, ${front}, #2a0d03 ${k * 11}%)"></i>`).join('');
+    el.innerHTML = `<div class="i3" style="animation-delay:${-(Math.random() * 4).toFixed(2)}s">${layers}</div>`;
+});
+
+// ==========================================================================
+// APPARITION AU DÉFILEMENT
+// ==========================================================================
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    el.classList.add('in');
+    io.unobserve(el);
+    setTimeout(() => { el.style.transitionDelay = ''; }, 1500);
+}), { threshold: 0.12 });
+document.querySelectorAll('.heading, .section-intro, .about-img, .about-content, .service-box, .dev-card, .project-card, .stat-card, .contact form').forEach(el => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = ((Array.prototype.indexOf.call(el.parentNode.children, el) % 6) * 0.1) + 's';
+    io.observe(el);
+});
+
+// ==========================================================================
+// INCLINAISON 3D DES CARTES (souris ou doigt)
+// ==========================================================================
+document.querySelectorAll('.service-box, .project-card, .dev-card, .stat-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+        if (!motion) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(80rem) rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) scale(1.02)`;
+    });
+    ['pointerleave', 'pointercancel'].forEach(ev => card.addEventListener(ev, () => { card.style.transform = ''; }));
+});
+
+// ==========================================================================
+// TEXTE QUI S'ÉCRIT (accueil) : les domaines défilent
+// ==========================================================================
+const typedEl = document.getElementById('typed');
+let tIdx = 0, tPos = 0, tDel = false;
+function typeLoop() {
+    const dict = translations[document.documentElement.lang] || translations.fr;
+    const words = ['srv1_title', 'srv2_title', 'srv3_title', 'srv4_title', 'srv5_title', 'srv6_title'].map(k => dict[k]);
+    const word = words[tIdx % words.length];
+    if (!motion) { typedEl.textContent = word; tIdx++; setTimeout(typeLoop, 2500); return; }
+    tPos += tDel ? -1 : 1;
+    typedEl.textContent = word.slice(0, tPos);
+    let delay = tDel ? 35 : 75;
+    if (!tDel && tPos >= word.length) { tDel = true; delay = 1500; }
+    else if (tDel && tPos <= 0) { tDel = false; tIdx++; delay = 350; }
+    setTimeout(typeLoop, delay);
+}
+typeLoop();
+
+// ==========================================================================
+// COMPTEURS QUI S'INCRÉMENTENT (statistiques)
+// ==========================================================================
+function countUp(id, val) {
+    const el = document.getElementById(id), n = parseInt(String(val).replace(/\D/g, ''), 10);
+    if (!motion || isNaN(n)) { el.textContent = val; return; }
+    const t0 = performance.now(), dur = 1300;
+    (function step(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = val;
+    })(t0);
+}
+
+// ==========================================================================
+// ARRIÈRE-PLAN ANIMÉ : réseau de points reliés qui réagit au doigt / à la souris
 // ==========================================================================
 (function () {
     const c = document.getElementById('bg-canvas');
     if (!c) return;
     const ctx = c.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const LINK = 140 * 140;
+    const LINK = 150 * 150, PTR = 170;
+    const ptr = { x: -999, y: -999 };
     let w = 0, h = 0, pts = [], running = false;
+
+    window.addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; });
+    ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => { ptr.x = ptr.y = -999; }));
 
     function resize() {
         const widthChanged = innerWidth !== w;
@@ -429,10 +508,10 @@ if (SHOW_PROJECT_IMAGES) {
         c.width = w * dpr; c.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (widthChanged || !pts.length) {
-            const n = Math.min(70, Math.round(w * h / 16000));
+            const n = Math.min(90, Math.round(w * h / 12000));
             pts = Array.from({ length: n }, () => ({
                 x: Math.random() * w, y: Math.random() * h,
-                vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
+                vx: (Math.random() - .5) * .9, vy: (Math.random() - .5) * .9
             }));
         }
         draw();
@@ -441,33 +520,59 @@ if (SHOW_PROJECT_IMAGES) {
     function draw() {
         ctx.clearRect(0, 0, w, h);
         for (const p of pts) {
-            if (!reduce) { p.x += p.vx; p.y += p.vy; }
+            if (motion) {
+                p.x += p.vx; p.y += p.vy;
+                const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy);
+                if (d < PTR && d > 1) { p.x += dx / d * 0.6; p.y += dy / d * 0.6; }
+            }
             if (p.x < 0 || p.x > w) p.vx *= -1;
             if (p.y < 0 || p.y > h) p.vy *= -1;
         }
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i];
-            ctx.fillStyle = 'rgba(234,88,12,.7)';
-            ctx.beginPath(); ctx.arc(a.x, a.y, 1.8, 0, 6.283); ctx.fill();
+            ctx.fillStyle = 'rgba(255,120,40,.9)';
+            ctx.beginPath(); ctx.arc(a.x, a.y, 2.2, 0, 6.283); ctx.fill();
             for (let j = i + 1; j < pts.length; j++) {
                 const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
                 if (d < LINK) {
-                    ctx.strokeStyle = `rgba(234,88,12,${0.22 * (1 - d / LINK)})`;
+                    ctx.strokeStyle = `rgba(234,88,12,${(0.42 * (1 - d / LINK)).toFixed(3)})`;
                     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                 }
+            }
+            const pd = Math.hypot(a.x - ptr.x, a.y - ptr.y);
+            if (pd < PTR) {
+                ctx.strokeStyle = `rgba(255,160,80,${(0.7 * (1 - pd / PTR)).toFixed(3)})`;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); ctx.stroke();
             }
         }
     }
 
     function loop() {
-        if (document.hidden || reduce) { running = false; return; }
+        if (!motion || document.hidden) { running = false; return; }
         draw();
         requestAnimationFrame(loop);
     }
-    function start() { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
+    window.startBg = function () { if (!running && motion) { running = true; requestAnimationFrame(loop); } else if (!motion) draw(); };
 
     window.addEventListener('resize', resize);
-    document.addEventListener('visibilitychange', start);
+    document.addEventListener('visibilitychange', window.startBg);
     resize();
-    start();
+    window.startBg();
 })();
+
+// ==========================================================================
+// BOUTON PAUSE / LECTURE DES ANIMATIONS
+// ==========================================================================
+const motionBtn = document.getElementById('motion-toggle');
+function applyMotion() {
+    document.documentElement.classList.toggle('no-motion', !motion);
+    motionBtn.innerHTML = `<i class="bx ${motion ? 'bx-pause' : 'bx-play'}"></i>`;
+    motionBtn.setAttribute('aria-pressed', String(!motion));
+    if (window.startBg) window.startBg();
+}
+motionBtn.addEventListener('click', () => {
+    motion = !motion;
+    try { localStorage.setItem('motion', motion ? 'on' : 'off'); } catch (e) {}
+    applyMotion();
+});
+applyMotion();
