@@ -1,4 +1,11 @@
 // ==========================================================================
+// RÉGLAGE : images des projets
+// false = icônes 3D animées à la place des photos (les fichiers projectN.png restent dans le dépôt)
+// true  = affiche les vraies images project1.png ... project6.png
+// ==========================================================================
+const SHOW_PROJECT_IMAGES = false;
+
+// ==========================================================================
 // MENU MOBILE
 // ==========================================================================
 let menuIcon = document.querySelector('#menu-icon');
@@ -27,9 +34,20 @@ const translations = {
         nav_services: "Services",
         nav_projects: "Projets",
         nav_contact: "Contact",
+        dv3_d: "Création et utilisation de scripts Shell pour automatiser des tâches sous Linux.",
+        dv3_t: "Scripts Linux",
+        dv2_d: "Mise en place de tâches et de scénarios automatisés sur Android.",
+        dv2_t: "Automatisation Android",
+        dv1_d: "Conception, prototypes et tests d'applications Android, avec Kotlin et Flutter.",
+        dv1_t: "Applications Android",
+        dev_intro: "En parallèle de mes activités techniques, je conçois et expérimente des projets numériques : applications Android, automatisation et scripts Linux.",
+        dev_title: "Développement & <span>Automatisation</span>",
+        btn_work: "Mes réalisations",
+        hero_dev: "Je conçois aussi des applications Android, de l'automatisation et des scripts Linux →",
+        nav_dev: "Développement",
         digital_desc: "En parallèle de mes activités techniques, je conçois et expérimente des projets numériques : applications Android, automatisation et scripts Linux.",
         digital_title: "Projets <span>numériques</span>",
-        sk_b: "Projets numériques",
+        sk_b: "Développement & automatisation",
         sk_a: "Équipements & systèmes",
         skills_title: "Mes <span>Compétences</span>",
         srv6_desc: "Panneaux solaires, onduleurs, batteries et installations photovoltaïques.",
@@ -89,9 +107,20 @@ const translations = {
         nav_services: "Services",
         nav_projects: "Projects",
         nav_contact: "Contact",
+        dv3_d: "Writing and using Shell scripts to automate tasks on Linux.",
+        dv3_t: "Linux Scripts",
+        dv2_d: "Setting up automated tasks and scenarios on Android.",
+        dv2_t: "Android Automation",
+        dv1_d: "Design, prototypes and testing of Android apps, with Kotlin and Flutter.",
+        dv1_t: "Android Apps",
+        dev_intro: "Alongside my technical work, I design and experiment with digital projects: Android apps, automation and Linux scripts.",
+        dev_title: "Development & <span>Automation</span>",
+        btn_work: "My work",
+        hero_dev: "I also build Android apps, automation and Linux scripts →",
+        nav_dev: "Development",
         digital_desc: "Alongside my technical work, I design and experiment with digital projects: Android apps, automation and Linux scripts.",
         digital_title: "Digital <span>Projects</span>",
-        sk_b: "Digital projects",
+        sk_b: "Development & automation",
         sk_a: "Equipment & systems",
         skills_title: "My <span>Skills</span>",
         srv6_desc: "Solar panels, inverters, batteries and photovoltaic installations.",
@@ -151,9 +180,20 @@ const translations = {
         nav_services: "Leistungen",
         nav_projects: "Projekte",
         nav_contact: "Kontakt",
+        dv3_d: "Erstellen und Nutzen von Shell-Skripten zur Automatisierung unter Linux.",
+        dv3_t: "Linux-Skripte",
+        dv2_d: "Einrichtung automatisierter Aufgaben und Abläufe auf Android.",
+        dv2_t: "Android-Automatisierung",
+        dv1_d: "Entwurf, Prototypen und Tests von Android-Apps mit Kotlin und Flutter.",
+        dv1_t: "Android-Apps",
+        dev_intro: "Neben meiner technischen Arbeit entwerfe und erprobe ich digitale Projekte: Android-Apps, Automatisierung und Linux-Skripte.",
+        dev_title: "Entwicklung & <span>Automatisierung</span>",
+        btn_work: "Meine Arbeiten",
+        hero_dev: "Ich entwickle auch Android-Apps, Automatisierungen und Linux-Skripte →",
+        nav_dev: "Entwicklung",
         digital_desc: "Neben meiner technischen Arbeit entwerfe und erprobe ich digitale Projekte: Android-Apps, Automatisierung und Linux-Skripte.",
         digital_title: "Digitale <span>Projekte</span>",
-        sk_b: "Digitale Projekte",
+        sk_b: "Entwicklung & Automatisierung",
         sk_a: "Geräte & Systeme",
         skills_title: "Meine <span>Kompetenzen</span>",
         srv6_desc: "Solarmodule, Wechselrichter, Batterien und Photovoltaikanlagen.",
@@ -250,13 +290,17 @@ function applyLanguage(lang) {
 // ==========================================================================
 // SON DE CLIC
 // ==========================================================================
-const clickSound = new Audio('click.wav');
+// Réglages du son : CLICK_SOUND = false pour le couper, SOUND_ON = éléments qui font du bruit
+const CLICK_SOUND = true;
+const SOUND_ON = '.btn, .gradient-btn, input[type="submit"], .navbar a, #menu-icon, .lang-selected, .lang-dropdown li';
 
-document.querySelectorAll('input[type="submit"], .btn, .gradient-btn').forEach(el => {
-    el.addEventListener('click', () => {
-        clickSound.currentTime = 0;
-        clickSound.play().catch(() => {});
-    });
+const clickSound = new Audio('click.wav');
+clickSound.preload = 'auto';
+
+document.addEventListener('click', (e) => {
+    if (!CLICK_SOUND || !e.target.closest(SOUND_ON)) return;
+    clickSound.currentTime = 0;
+    clickSound.play().catch(() => {});
 });
 
 // ==========================================================================
@@ -356,3 +400,74 @@ langItems.forEach(item => {
 const savedLang = localStorage.getItem('lang') || 'fr';
 updateSelectedFlag(savedLang);
 applyLanguage(savedLang);
+
+// ==========================================================================
+// IMAGES DES PROJETS (activées / désactivées par SHOW_PROJECT_IMAGES)
+// ==========================================================================
+if (SHOW_PROJECT_IMAGES) {
+    document.querySelectorAll('.project-visual').forEach(v => {
+        v.classList.add('has-img');
+        v.innerHTML = `<img src="${v.dataset.img}" alt="${v.dataset.alt || ''}" loading="lazy">`;
+    });
+}
+
+// ==========================================================================
+// ARRIÈRE-PLAN ANIMÉ : réseau de points reliés (thème réseaux)
+// ==========================================================================
+(function () {
+    const c = document.getElementById('bg-canvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const LINK = 140 * 140;
+    let w = 0, h = 0, pts = [], running = false;
+
+    function resize() {
+        const widthChanged = innerWidth !== w;
+        w = innerWidth; h = innerHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (widthChanged || !pts.length) {
+            const n = Math.min(70, Math.round(w * h / 16000));
+            pts = Array.from({ length: n }, () => ({
+                x: Math.random() * w, y: Math.random() * h,
+                vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
+            }));
+        }
+        draw();
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+            if (!reduce) { p.x += p.vx; p.y += p.vy; }
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+        for (let i = 0; i < pts.length; i++) {
+            const a = pts[i];
+            ctx.fillStyle = 'rgba(234,88,12,.7)';
+            ctx.beginPath(); ctx.arc(a.x, a.y, 1.8, 0, 6.283); ctx.fill();
+            for (let j = i + 1; j < pts.length; j++) {
+                const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+                if (d < LINK) {
+                    ctx.strokeStyle = `rgba(234,88,12,${0.22 * (1 - d / LINK)})`;
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function loop() {
+        if (document.hidden || reduce) { running = false; return; }
+        draw();
+        requestAnimationFrame(loop);
+    }
+    function start() { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
+
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', start);
+    resize();
+    start();
+})();
