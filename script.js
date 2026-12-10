@@ -5,9 +5,8 @@
 // ==========================================================================
 const SHOW_PROJECT_IMAGES = false;
 
-// Animations : true = actives (le bouton en bas à gauche du site permet de les mettre en pause)
-let motion = true;
-try { motion = localStorage.getItem('motion') !== 'off'; } catch (e) {}
+// Animations toujours actives
+const motion = true;
 
 // ==========================================================================
 // MENU MOBILE
@@ -530,18 +529,18 @@ function countUp(id, val) {
         }
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i];
-            ctx.fillStyle = 'rgba(255,120,40,.9)';
+            ctx.fillStyle = 'rgba(255,120,40,.6)';
             ctx.beginPath(); ctx.arc(a.x, a.y, 2.2, 0, 6.283); ctx.fill();
             for (let j = i + 1; j < pts.length; j++) {
                 const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
                 if (d < LINK) {
-                    ctx.strokeStyle = `rgba(234,88,12,${(0.42 * (1 - d / LINK)).toFixed(3)})`;
+                    ctx.strokeStyle = `rgba(234,88,12,${(0.28 * (1 - d / LINK)).toFixed(3)})`;
                     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                 }
             }
             const pd = Math.hypot(a.x - ptr.x, a.y - ptr.y);
             if (pd < PTR) {
-                ctx.strokeStyle = `rgba(255,160,80,${(0.7 * (1 - pd / PTR)).toFixed(3)})`;
+                ctx.strokeStyle = `rgba(255,160,80,${(0.45 * (1 - pd / PTR)).toFixed(3)})`;
                 ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); ctx.stroke();
             }
         }
@@ -559,20 +558,3 @@ function countUp(id, val) {
     resize();
     window.startBg();
 })();
-
-// ==========================================================================
-// BOUTON PAUSE / LECTURE DES ANIMATIONS
-// ==========================================================================
-const motionBtn = document.getElementById('motion-toggle');
-function applyMotion() {
-    document.documentElement.classList.toggle('no-motion', !motion);
-    motionBtn.innerHTML = `<i class="bx ${motion ? 'bx-pause' : 'bx-play'}"></i>`;
-    motionBtn.setAttribute('aria-pressed', String(!motion));
-    if (window.startBg) window.startBg();
-}
-motionBtn.addEventListener('click', () => {
-    motion = !motion;
-    try { localStorage.setItem('motion', motion ? 'on' : 'off'); } catch (e) {}
-    applyMotion();
-});
-applyMotion();

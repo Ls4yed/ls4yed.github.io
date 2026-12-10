@@ -928,12 +928,6 @@ section, .footer { position: relative; z-index: 1; }
 .stat-info span { font-size: clamp(2.2rem, 5vw, 5rem); }
 .stat-info p { font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
 
-/* Bouton pause / lecture des animations */
-#motion-toggle { position: fixed; left: 1.4rem; bottom: 1.4rem; z-index: 1500; width: 4.4rem; height: 4.4rem; border-radius: 50%;
-  border: 2px solid var(--main-color); background: rgba(0, 0, 0, .75); color: var(--main-color); font-size: 2.2rem; cursor: pointer;
-  display: grid; place-items: center; backdrop-filter: blur(6px); }
-html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation: none !important; transition: none !important; }
-html.no-motion .reveal { opacity: 1; translate: none; scale: 1; }
 
 /* Correctifs */
 .navbar .nav-contact { display: none; }
@@ -943,3 +937,56 @@ html.no-motion .reveal { opacity: 1; translate: none; scale: 1; }
 }
 .lang-selected:hover span, .lang-switcher.open .lang-selected span { background: none; -webkit-text-fill-color: #000; color: #000; animation: none; }
 .lang-switcher.open .lang-selected { background: var(--main-color); color: #000; }
+
+/* ==========================================================================
+   LUMIÈRE ADOUCIE + PROFONDEUR 3D PARTOUT + SATELLITES AUTOUR DE LA PHOTO
+   ========================================================================== */
+body { overflow-x: hidden; }
+.blob { opacity: .45; }
+.btn { box-shadow: 0 0 8px rgba(234, 88, 12, .35); }
+.btn:hover { box-shadow: 0 0 14px rgba(234, 88, 12, .5); }
+.btn-group a:nth-of-type(2) { box-shadow: none; }
+.btn-group a:nth-of-type(2):hover { box-shadow: 0 0 12px rgba(234, 88, 12, .4); }
+.social-icons a:hover { box-shadow: 0 0 12px rgba(234, 88, 12, .5); }
+.home-img img { box-shadow: 0 0 10px rgba(234, 88, 12, .35); }
+.home-img img:hover { box-shadow: 0 0 18px rgba(234, 88, 12, .5); }
+.home-img::before { opacity: .7; }
+.project-card, .stat-card, .dev-card { box-shadow: 0 0 6px rgba(234, 88, 12, .3); }
+.project-card:hover, .stat-card:hover, .dev-card:hover { box-shadow: 0 0 14px rgba(234, 88, 12, .45); }
+.project-visual { background: radial-gradient(circle at 50% 40%, rgba(234, 88, 12, .14), transparent 65%), #0d0d0d; }
+.cube div { box-shadow: inset 0 0 2rem rgba(234, 88, 12, .18), 0 0 1rem rgba(234, 88, 12, .15); }
+
+/* Profondeur : le contenu des cartes ressort quand elles s'inclinent */
+.services-container, .projects-box, .dev-grid, .stats-container { perspective: 120rem; }
+.service-box, .project-card, .dev-card, .stat-card { transform-style: preserve-3d; }
+.service-info { transform: translateZ(4rem); }
+.project-visual { transform: translateZ(3rem); }
+.project-card h3, .dev-card h3 { transform: translateZ(2rem); }
+.dev-card .icon3d, .stat-card .icon3d { transform: translateZ(3rem); }
+
+/* Apparition en bascule 3D */
+.reveal { opacity: 0; translate: 0 4rem; rotate: x 18deg; scale: .94;
+  transition: opacity .9s ease, translate .9s cubic-bezier(.2, .7, .2, 1), rotate .9s cubic-bezier(.2, .7, .2, 1), scale .9s cubic-bezier(.2, .7, .2, 1),
+              box-shadow .3s ease, transform .3s ease, background-color .3s ease, border-color .3s ease; }
+.reveal.in { opacity: 1; translate: 0 0; rotate: x 0deg; scale: 1; }
+
+/* Icône de secours (avant que le JS construise la version 3D) */
+.icon3d > i { display: grid; place-items: center; width: 100%; height: 100%; font-size: 8.4rem; color: #ffa869; }
+.stat-card .icon3d { width: 5rem; height: 5rem; }
+.stat-card .icon3d .i3 i, .stat-card .icon3d > i { font-size: 4.2rem; }
+.stat-card .icon3d::after { display: none; }
+
+/* Satellites : les 6 domaines tournent autour de la photo */
+.home-img { --w: clamp(20rem, 28vw, 38rem); }
+.orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; animation: spin 28s linear infinite; }
+.orbit-item { position: absolute; left: 0; top: 0; transform: rotate(var(--a)) translateY(calc(var(--w) * -0.5 - 4.4rem)); }
+.orbit-item .up { position: absolute; left: -3rem; top: -3rem; width: 6rem; height: 6rem; animation: unspin 28s linear infinite; }
+@keyframes unspin { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(calc(var(--a) * -1 - 360deg)); } }
+.orbit .icon3d { width: 6rem; height: 6rem; }
+.orbit .icon3d .i3 i, .orbit .icon3d > i { font-size: 5rem; }
+.orbit .icon3d::after { display: none; }
+@media (max-width: 600px) {
+  .home { padding-top: 17rem; gap: 10rem; }
+  .home-img { --w: 56vw; }
+  .home-img img { width: 56vw; }
+}

@@ -7,13 +7,12 @@
     <meta name="description" content="LS4YEDTECH : technicien polyvalent à Lomé (Togo) – informatique, réseaux, fibre optique, vidéosurveillance, électricité et énergie solaire.">
     <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/Ls4yed/ls4yed.github.io/main/favicon.ico">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="blob b1" aria-hidden="true"></div>
     <div class="blob b2" aria-hidden="true"></div>
-    <button id="motion-toggle" type="button" aria-label="Pause / lecture des animations" title="Animations"><i class="bx bx-pause"></i></button>
 
     <header class="header">
         <a href="#home" class="logo">
@@ -75,6 +74,14 @@
 
         <div class="home-img">
             <img src="image.jpg" alt="GBADAMASSI El-sayed - Photo de profil">
+            <div class="orbit" aria-hidden="true">
+                <div class="orbit-item" style="--a:0deg"><div class="up"><div class="icon3d" data-icon="bx-desktop"><i class="bx bx-desktop"></i></div></div></div>
+                <div class="orbit-item" style="--a:60deg"><div class="up"><div class="icon3d" data-icon="bx-network-chart"><i class="bx bx-network-chart"></i></div></div></div>
+                <div class="orbit-item" style="--a:120deg"><div class="up"><div class="icon3d" data-icon="bx-broadcast"><i class="bx bx-broadcast"></i></div></div></div>
+                <div class="orbit-item" style="--a:180deg"><div class="up"><div class="icon3d" data-icon="bx-cctv"><i class="bx bx-cctv"></i></div></div></div>
+                <div class="orbit-item" style="--a:240deg"><div class="up"><div class="icon3d" data-icon="bx-bolt-circle"><i class="bx bx-bolt-circle"></i></div></div></div>
+                <div class="orbit-item" style="--a:300deg"><div class="up"><div class="icon3d" data-icon="bx-sun"><i class="bx bx-sun"></i></div></div></div>
+            </div>
         </div>
     </section>
 
@@ -106,7 +113,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <div class="icon3d" data-icon="bx-desktop" data-front="#ffffff"></div>
+                    <div class="icon3d" data-icon="bx-desktop" data-front="#ffffff"><i class="bx bx-desktop"></i></div>
                     <h4 data-i18n="srv1_title">Informatique & Maintenance</h4>
                     <p data-i18n="srv1_desc">Maintenance matérielle et logicielle, diagnostic et dépannage, installation de Windows et Linux.</p>
                 </div>
@@ -114,7 +121,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <div class="icon3d" data-icon="bx-network-chart" data-front="#ffffff"></div>
+                    <div class="icon3d" data-icon="bx-network-chart" data-front="#ffffff"><i class="bx bx-network-chart"></i></div>
                     <h4 data-i18n="srv2_title">Réseaux & Wi-Fi</h4>
                     <p data-i18n="srv2_desc">Réseaux locaux, routeurs et points d'accès Wi-Fi, équipements Ubiquiti, MikroTik et TP-Link.</p>
                 </div>
@@ -122,7 +129,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <div class="icon3d" data-icon="bx-broadcast" data-front="#ffffff"></div>
+                    <div class="icon3d" data-icon="bx-broadcast" data-front="#ffffff"><i class="bx bx-broadcast"></i></div>
                     <h4 data-i18n="srv3_title">Télécoms & Fibre Optique</h4>
                     <p data-i18n="srv3_desc">Préparation et raccordement de fibres, soudure par fusion, notions FTTH.</p>
                 </div>
@@ -130,7 +137,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <div class="icon3d" data-icon="bx-cctv" data-front="#ffffff"></div>
+                    <div class="icon3d" data-icon="bx-cctv" data-front="#ffffff"><i class="bx bx-cctv"></i></div>
                     <h4 data-i18n="srv4_title">Sécurité Électronique</h4>
                     <p data-i18n="srv4_desc">Vidéosurveillance (IP, analogique, DVR/NVR, PTZ), contrôle d'accès, biométrie, clôtures électriques.</p>
                 </div>
@@ -138,7 +145,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <div class="icon3d" data-icon="bx-bolt-circle" data-front="#ffffff"></div>
+                    <div class="icon3d" data-icon="bx-bolt-circle" data-front="#ffffff"><i class="bx bx-bolt-circle"></i></div>
                     <h4 data-i18n="srv5_title">Électricité Bâtiment</h4>
                     <p data-i18n="srv5_desc">Installations électriques du bâtiment, câblage et raccordements.</p>
                 </div>
@@ -146,7 +153,7 @@
 
             <div class="service-box">
                 <div class="service-info">
-                    <div class="icon3d" data-icon="bx-sun" data-front="#ffffff"></div>
+                    <div class="icon3d" data-icon="bx-sun" data-front="#ffffff"><i class="bx bx-sun"></i></div>
                     <h4 data-i18n="srv6_title">Énergie Photovoltaïque</h4>
                     <p data-i18n="srv6_desc">Panneaux solaires, onduleurs, batteries et installations photovoltaïques.</p>
                 </div>
@@ -160,17 +167,17 @@
         <p class="section-intro" data-i18n="dev_intro">Mes projets personnels autour d'Android et de Linux.</p>
         <div class="dev-grid">
             <div class="dev-card">
-                <div class="icon3d" data-icon="bxl-android"></div>
+                <div class="icon3d" data-icon="bxl-android"><i class="bx bxl-android"></i></div>
                 <h3 data-i18n="dv1_t">Applications Android</h3>
                 <p data-i18n="dv1_d">Conception, prototypes et tests d'applications Android, avec Kotlin et Flutter.</p>
             </div>
             <div class="dev-card">
-                <div class="icon3d" data-icon="bx-bot"></div>
+                <div class="icon3d" data-icon="bx-bot"><i class="bx bx-bot"></i></div>
                 <h3 data-i18n="dv2_t">Automatisation Android</h3>
                 <p data-i18n="dv2_d">Mise en place de tâches et de scénarios automatisés sur Android.</p>
             </div>
             <div class="dev-card">
-                <div class="icon3d" data-icon="bx-terminal"></div>
+                <div class="icon3d" data-icon="bx-terminal"><i class="bx bx-terminal"></i></div>
                 <h3 data-i18n="dv3_t">Scripts Linux</h3>
                 <p data-i18n="dv3_d">Création et utilisation de scripts Shell pour automatiser des tâches sous Linux.</p>
             </div>
@@ -183,37 +190,37 @@
 
         <div class="projects-box">
             <div class="project-card">
-                <div class="project-visual" data-img="project1.png" data-alt="Diagnostic et réparation PC"><div class="icon3d" data-icon="bx-chip"></div></div>
+                <div class="project-visual" data-img="project1.png" data-alt="Diagnostic et réparation PC"><div class="icon3d" data-icon="bx-chip"><i class="bx bx-chip"></i></div></div>
                 <h3 data-i18n="proj1_title">Diagnostic & Réparation PC</h3>
                 <p data-i18n="proj1_desc">Identification et résolution de pannes matérielles sur des ordinateurs de bureau et portables : remplacement de composants, nettoyage, tests de stabilité.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project2.png" data-alt="Installation Windows & Linux"><div class="icon3d" data-icon="bxl-tux"></div></div>
+                <div class="project-visual" data-img="project2.png" data-alt="Installation Windows & Linux"><div class="icon3d" data-icon="bxl-tux"><i class="bx bxl-tux"></i></div></div>
                 <h3 data-i18n="proj2_title">Installation OS Windows & Linux</h3>
                 <p data-i18n="proj2_desc">Installation et configuration complète de systèmes d'exploitation Windows 10/11 et distributions Linux, partitionnement de disque et paramétrage post-installation.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project3.png" data-alt="Câblage réseau RJ45"><div class="icon3d" data-icon="bx-plug"></div></div>
+                <div class="project-visual" data-img="project3.png" data-alt="Câblage réseau RJ45"><div class="icon3d" data-icon="bx-plug"><i class="bx bx-plug"></i></div></div>
                 <h3 data-i18n="proj3_title">Câblage Réseau RJ45</h3>
                 <p data-i18n="proj3_desc">Réalisation de câbles réseau droits et croisés RJ45, raccordement de prises murales et test de continuité avec un testeur de câble réseau.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project4.png" data-alt="Configuration réseau local"><div class="icon3d" data-icon="bx-network-chart"></div></div>
+                <div class="project-visual" data-img="project4.png" data-alt="Configuration réseau local"><div class="icon3d" data-icon="bx-network-chart"><i class="bx bx-network-chart"></i></div></div>
                 <h3 data-i18n="proj4_title">Configuration Réseau Local (LAN)</h3>
                 <p data-i18n="proj4_desc">Mise en place d'un réseau local : configuration des adresses IP, connexion de plusieurs postes, partage de ressources et test de connectivité avec les commandes réseau de base.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project5.png" data-alt="Fibre optique"><div class="icon3d" data-icon="bx-broadcast"></div></div>
+                <div class="project-visual" data-img="project5.png" data-alt="Fibre optique"><div class="icon3d" data-icon="bx-broadcast"><i class="bx bx-broadcast"></i></div></div>
                 <h3 data-i18n="proj5_title">Fibre Optique</h3>
                 <p data-i18n="proj5_desc">Types de fibres, connecteurs, raccordement et mesures de puissance optique.</p>
             </div>
 
             <div class="project-card">
-                <div class="project-visual" data-img="project6.png" data-alt="Portfolio Web"><div class="icon3d" data-icon="bx-code-alt"></div></div>
+                <div class="project-visual" data-img="project6.png" data-alt="Portfolio Web"><div class="icon3d" data-icon="bx-code-alt"><i class="bx bx-code-alt"></i></div></div>
                 <h3 data-i18n="proj6_title">Portfolio Web Personnel</h3>
                 <p data-i18n="proj6_desc">Conception et développement de ce portfolio en HTML, CSS et JavaScript pour présenter mon parcours, mes compétences techniques et mes réalisations.</p>
             </div>
@@ -251,7 +258,7 @@
 
         <div class="stats-container">
             <div class="stat-card">
-                <i class="bx bx-calendar"></i>
+                <div class="icon3d" data-icon="bx-calendar"><i class="bx bx-calendar"></i></div>
                 <div class="stat-info">
                     <span id="visitors-day">--</span>
                     <p data-i18n="stats_day">Hier</p>
@@ -259,7 +266,7 @@
             </div>
 
             <div class="stat-card">
-                <i class="bx bx-calendar-week"></i>
+                <div class="icon3d" data-icon="bx-calendar-week"><i class="bx bx-calendar-week"></i></div>
                 <div class="stat-info">
                     <span id="visitors-week">--</span>
                     <p data-i18n="stats_week">7 derniers jours</p>
@@ -267,7 +274,7 @@
             </div>
 
             <div class="stat-card">
-                <i class="bx bx-bar-chart-alt-2"></i>
+                <div class="icon3d" data-icon="bx-bar-chart-alt-2"><i class="bx bx-bar-chart-alt-2"></i></div>
                 <div class="stat-info">
                     <span id="visitors-month">--</span>
                     <p data-i18n="stats_month">Ce mois-ci</p>
@@ -275,7 +282,7 @@
             </div>
 
             <div class="stat-card">
-                <i class="bx bx-world"></i>
+                <div class="icon3d" data-icon="bx-world"><i class="bx bx-world"></i></div>
                 <div class="stat-info">
                     <span id="visitors-total">--</span>
                     <p data-i18n="stats_total">Total</p>
@@ -290,6 +297,6 @@
 
     <script data-goatcounter="https://ls4yed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
