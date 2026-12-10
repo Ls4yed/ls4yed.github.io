@@ -832,3 +832,13 @@ span {
   -webkit-text-fill-color: #aaa !important;
   font-weight: 500;
 }
+
+/* ==========================================================================
+   AJOUTS : compétences & projets numériques
+   ========================================================================== */
+.skills, .digital { min-height: auto; }
+.skills-title { text-align: center; font-size: 2.2rem; margin: 3rem 0 1.8rem; color: #ccc; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; list-style: none; }
+.chips li { background: var(--second-bg-color); border: .2rem solid var(--main-color); border-radius: 4rem; padding: .8rem 2rem; font-size: 1.6rem; }
+.section-intro { max-width: 80rem; margin: 0 auto 4rem; text-align: center; font-size: 1.7rem; line-height: 1.7; color: #ccc; }
+.digital .projects-box { max-width: 42rem; margin: 0 auto; grid-template-columns: 1fr; }

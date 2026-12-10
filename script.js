@@ -27,20 +27,33 @@ const translations = {
         nav_services: "Services",
         nav_projects: "Projets",
         nav_contact: "Contact",
+        digital_desc: "En parallèle de mes activités techniques, je conçois et expérimente des projets numériques : applications Android, automatisation et scripts Linux.",
+        digital_title: "Projets <span>numériques</span>",
+        sk_b: "Projets numériques",
+        sk_a: "Équipements & systèmes",
+        skills_title: "Mes <span>Compétences</span>",
+        srv6_desc: "Panneaux solaires, onduleurs, batteries et installations photovoltaïques.",
+        srv6_title: "Énergie Photovoltaïque",
+        srv5_desc: "Installations électriques du bâtiment, câblage et raccordements.",
+        srv5_title: "Électricité Bâtiment",
+        srv4_desc: "Vidéosurveillance (IP, analogique, DVR/NVR, PTZ), contrôle d'accès, biométrie, clôtures électriques.",
+        srv4_title: "Sécurité Électronique",
+        domains_title: "Domaines d'activité",
+        nav_skills: "Compétences",
         home_title: "Bienvenue sur mon <span>Portfolio</span>",
-        home_subtitle: "Je suis en <span>Formation IT & Réseaux</span>",
-        home_desc: "Étudiant à TRT Académie (Lomé, Togo), je me forme en informatique, réseaux et fibre optique. Ce portfolio évolue au rythme de mon apprentissage et de mes projets techniques.",
+        home_subtitle: "<span>LS4YEDTECH</span> · Technicien polyvalent",
+        home_desc: "Technicien basé à Lomé (Togo) : maintenance informatique, réseaux et Wi-Fi, fibre optique, vidéosurveillance, électricité bâtiment et énergie solaire.",
         btn_hire: "M'embaucher",
         about_title: "À propos de <span>Moi</span>",
         about_title_span: "Moi",
-        about_desc: "Je suis <strong>GBADAMASSI El-sayed</strong>, originaire de Lomé (Togo). Actuellement en formation modulaire en informatique, réseaux et fibre optique au sein de <strong>TRT Académie</strong> (Technologie Réseaux Télécom) depuis avril 2026. Mon objectif est de développer des compétences solides pour évoluer vers des métiers liés aux infrastructures réseau et aux télécommunications.",
+        about_desc: "Je suis <strong>GBADAMASSI El-sayed</strong>, technicien polyvalent basé à Lomé (Togo). <strong>LS4YEDTECH</strong> est ma marque personnelle : elle regroupe mes activités, mes interventions et mes projets.",
         btn_readmore: "En savoir plus",
-        srv1_title: "Maintenance Informatique",
-        srv1_desc: "Diagnostic de pannes, réparation de matériel, installation et configuration de systèmes d'exploitation Windows et Linux.",
-        srv2_title: "Réseaux Informatiques",
-        srv2_desc: "Notions et pratique des fondamentaux des réseaux informatiques : câblage, configuration de base et diagnostic réseau.",
-        srv3_title: "Fibre Optique",
-        srv3_desc: "Initiation progressive aux infrastructures fibre optique : types de câbles, connecteurs, notions de raccordement et mesures de puissance optique.",
+        srv1_title: "Informatique & Maintenance",
+        srv1_desc: "Maintenance matérielle et logicielle, diagnostic et dépannage, installation de Windows et Linux.",
+        srv2_title: "Réseaux & Wi-Fi",
+        srv2_desc: "Réseaux locaux, routeurs et points d'accès Wi-Fi, équipements Ubiquiti, MikroTik et TP-Link.",
+        srv3_title: "Télécoms & Fibre Optique",
+        srv3_desc: "Préparation et raccordement de fibres, soudure par fusion, notions FTTH.",
         projects_title: "Mes <span>Projets</span>",
         proj1_title: "Diagnostic & Réparation PC",
         proj1_desc: "Identification et résolution de pannes matérielles sur des ordinateurs de bureau et portables : remplacement de composants, nettoyage, tests de stabilité.",
@@ -50,8 +63,8 @@ const translations = {
         proj3_desc: "Réalisation de câbles réseau droits et croisés RJ45, raccordement de prises murales et test de continuité avec un testeur de câble réseau.",
         proj4_title: "Configuration Réseau Local (LAN)",
         proj4_desc: "Mise en place d'un réseau local : configuration des adresses IP, connexion de plusieurs postes, partage de ressources et test de connectivité.",
-        proj5_title: "Initiation Fibre Optique",
-        proj5_desc: "Découverte des infrastructures fibre optique : types de fibres, connecteurs, notions de raccordement et mesures de puissance optique.",
+        proj5_title: "Fibre Optique",
+        proj5_desc: "Types de fibres, connecteurs, raccordement et mesures de puissance optique.",
         proj6_title: "Portfolio Web Personnel",
         proj6_desc: "Conception et développement de ce portfolio en HTML, CSS et JavaScript pour présenter mon parcours, mes compétences et mes réalisations.",
         btn_project: "Voir le projet",
@@ -63,7 +76,7 @@ const translations = {
         ph_message: "Votre message...",
         btn_send: "Envoyer le message",
         footer_faq: "FAQ",
-        footer_copy: "© 2026 G. El-sayed | Tous droits réservés",
+        footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | Tous droits réservés",
         stats_title_span: "Site",
         stats_day: "Hier",
         stats_week: "7 derniers jours",
@@ -76,20 +89,33 @@ const translations = {
         nav_services: "Services",
         nav_projects: "Projects",
         nav_contact: "Contact",
+        digital_desc: "Alongside my technical work, I design and experiment with digital projects: Android apps, automation and Linux scripts.",
+        digital_title: "Digital <span>Projects</span>",
+        sk_b: "Digital projects",
+        sk_a: "Equipment & systems",
+        skills_title: "My <span>Skills</span>",
+        srv6_desc: "Solar panels, inverters, batteries and photovoltaic installations.",
+        srv6_title: "Photovoltaic Energy",
+        srv5_desc: "Building electrical installations, wiring and connections.",
+        srv5_title: "Building Electrical Work",
+        srv4_desc: "CCTV (IP, analog, DVR/NVR, PTZ), access control, biometrics, electric fences.",
+        srv4_title: "Electronic Security",
+        domains_title: "Fields of work",
+        nav_skills: "Skills",
         home_title: "Welcome to my <span>Portfolio</span>",
-        home_subtitle: "I'm in <span>IT & Network Training</span>",
-        home_desc: "Student at TRT Académie (Lomé, Togo), I am training in IT, networking and fiber optics. This portfolio evolves with my learning and technical projects.",
+        home_subtitle: "<span>LS4YEDTECH</span> · Versatile technician",
+        home_desc: "Technician based in Lomé (Togo): IT maintenance, networks and Wi-Fi, fiber optics, CCTV, building electrical work and solar energy.",
         btn_hire: "Hire Me",
         about_title: "About <span>Me</span>",
         about_title_span: "Me",
-        about_desc: "I am <strong>GBADAMASSI El-sayed</strong>, from Lomé (Togo). Currently in a modular training program in IT, networking and fiber optics at <strong>TRT Académie</strong> (Technologie Réseaux Télécom) since April 2026. My goal is to build strong skills and grow into network infrastructure and telecommunications roles.",
+        about_desc: "I am <strong>GBADAMASSI El-sayed</strong>, a versatile technician based in Lomé (Togo). <strong>LS4YEDTECH</strong> is my personal brand: it brings together my activities, interventions and projects.",
         btn_readmore: "Read More",
-        srv1_title: "IT Maintenance",
-        srv1_desc: "Fault diagnosis, hardware repair, installation and configuration of Windows and Linux operating systems.",
-        srv2_title: "Computer Networks",
-        srv2_desc: "Learning and practicing networking fundamentals: cabling, basic configuration and network diagnostics.",
-        srv3_title: "Fiber Optics",
-        srv3_desc: "Progressive introduction to fiber optic infrastructure: cable types, connectors, splicing concepts and optical power measurements.",
+        srv1_title: "IT & Maintenance",
+        srv1_desc: "Hardware and software maintenance, diagnosis and troubleshooting, Windows and Linux installation.",
+        srv2_title: "Networks & Wi-Fi",
+        srv2_desc: "Local networks, routers and Wi-Fi access points, Ubiquiti, MikroTik and TP-Link equipment.",
+        srv3_title: "Telecoms & Fiber Optics",
+        srv3_desc: "Fiber preparation and connection, fusion splicing, FTTH basics.",
         projects_title: "My <span>Projects</span>",
         proj1_title: "PC Diagnosis & Repair",
         proj1_desc: "Identification and resolution of hardware faults on desktops and laptops: component replacement, cleaning, stability testing.",
@@ -99,8 +125,8 @@ const translations = {
         proj3_desc: "Creating straight and crossover RJ45 cables, wall socket wiring and continuity testing with a cable tester.",
         proj4_title: "Local Area Network (LAN) Setup",
         proj4_desc: "Setting up a local network: IP address configuration, connecting multiple workstations, resource sharing and connectivity testing.",
-        proj5_title: "Fiber Optics Introduction",
-        proj5_desc: "Exploring fiber optic infrastructure: fiber types, connectors, splicing concepts and optical power measurements.",
+        proj5_title: "Fiber Optics",
+        proj5_desc: "Fiber types, connectors, splicing and optical power measurements.",
         proj6_title: "Personal Web Portfolio",
         proj6_desc: "Design and development of this portfolio in HTML, CSS and JavaScript to showcase my background, technical skills and achievements.",
         btn_project: "View Project",
@@ -112,7 +138,7 @@ const translations = {
         ph_message: "Your message...",
         btn_send: "Send Message",
         footer_faq: "FAQ",
-        footer_copy: "© 2026 G. El-sayed | All Rights Reserved",
+        footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | All Rights Reserved",
         stats_title_span: "Statistics",
         stats_day: "Last day",
         stats_week: "Last week",
@@ -125,20 +151,33 @@ const translations = {
         nav_services: "Leistungen",
         nav_projects: "Projekte",
         nav_contact: "Kontakt",
+        digital_desc: "Neben meiner technischen Arbeit entwerfe und erprobe ich digitale Projekte: Android-Apps, Automatisierung und Linux-Skripte.",
+        digital_title: "Digitale <span>Projekte</span>",
+        sk_b: "Digitale Projekte",
+        sk_a: "Geräte & Systeme",
+        skills_title: "Meine <span>Kompetenzen</span>",
+        srv6_desc: "Solarmodule, Wechselrichter, Batterien und Photovoltaikanlagen.",
+        srv6_title: "Photovoltaik",
+        srv5_desc: "Elektroinstallationen im Gebäude, Verkabelung und Anschlüsse.",
+        srv5_title: "Gebäudeelektrik",
+        srv4_desc: "Videoüberwachung (IP, analog, DVR/NVR, PTZ), Zutrittskontrolle, Biometrie, Elektrozäune.",
+        srv4_title: "Sicherheitstechnik",
+        domains_title: "Tätigkeitsbereiche",
+        nav_skills: "Kompetenzen",
         home_title: "Willkommen in meinem <span>Portfolio</span>",
-        home_subtitle: "Ich absolviere eine <span>IT & Netzwerk-Ausbildung</span>",
-        home_desc: "Student an der TRT Académie (Lomé, Togo), ich bilde mich in Informatik, Netzwerken und Glasfaser aus. Dieses Portfolio entwickelt sich mit meinem Lernfortschritt.",
+        home_subtitle: "<span>LS4YEDTECH</span> · Vielseitiger Techniker",
+        home_desc: "Techniker in Lomé (Togo): IT-Wartung, Netzwerke und WLAN, Glasfaser, Videoüberwachung, Gebäudeelektrik und Solarenergie.",
         btn_hire: "Einstellen",
         about_title: "Über <span>mich</span>",
         about_title_span: "mich",
-        about_desc: "Ich bin <strong>GBADAMASSI El-sayed</strong>, aus Lomé (Togo). Seit April 2026 absolviere ich eine modulare Ausbildung in Informatik, Netzwerken und Glasfaser an der <strong>TRT Académie</strong> (Technologie Réseaux Télécom). Mein Ziel ist es, fundierte Kenntnisse für Berufe in der Netzwerkinfrastruktur und Telekommunikation zu entwickeln.",
+        about_desc: "Ich bin <strong>GBADAMASSI El-sayed</strong>, ein vielseitiger Techniker in Lomé (Togo). <strong>LS4YEDTECH</strong> ist meine persönliche Marke: Sie bündelt meine Tätigkeiten, Einsätze und Projekte.",
         btn_readmore: "Mehr lesen",
-        srv1_title: "IT-Wartung",
-        srv1_desc: "Fehlerdiagnose, Hardware-Reparatur, Installation und Konfiguration von Windows- und Linux-Betriebssystemen.",
-        srv2_title: "Computernetzwerke",
-        srv2_desc: "Grundlagen der Netzwerktechnik: Verkabelung, Basiskonfiguration und Netzwerkdiagnose.",
-        srv3_title: "Glasfaser",
-        srv3_desc: "Einführung in die Glasfaserinfrastruktur: Kabeltypen, Steckverbinder, Spleißkonzepte und optische Leistungsmessungen.",
+        srv1_title: "IT & Wartung",
+        srv1_desc: "Hardware- und Softwarewartung, Diagnose und Fehlerbehebung, Installation von Windows und Linux.",
+        srv2_title: "Netzwerke & WLAN",
+        srv2_desc: "Lokale Netzwerke, Router und WLAN-Access-Points, Geräte von Ubiquiti, MikroTik und TP-Link.",
+        srv3_title: "Telekom & Glasfaser",
+        srv3_desc: "Vorbereitung und Anschluss von Glasfasern, Fusionsspleißen, FTTH-Grundlagen.",
         projects_title: "Meine <span>Projekte</span>",
         proj1_title: "PC-Diagnose & Reparatur",
         proj1_desc: "Erkennung und Behebung von Hardware-Fehlern an Desktop- und Laptop-Computern: Komponentenaustausch, Reinigung, Stabilitätstests.",
@@ -148,8 +187,8 @@ const translations = {
         proj3_desc: "Herstellung von geraden und gekreuzten RJ45-Kabeln, Wanddosen-Verdrahtung und Durchgangsprüfung mit einem Kabeltester.",
         proj4_title: "Lokales Netzwerk (LAN) einrichten",
         proj4_desc: "Aufbau eines lokalen Netzwerks: IP-Konfiguration, Verbindung mehrerer Arbeitsplätze, Ressourcenteilung und Konnektivitätstests.",
-        proj5_title: "Glasfaser-Einführung",
-        proj5_desc: "Erkundung der Glasfaserinfrastruktur: Fasertypen, Steckverbinder, Spleißkonzepte und optische Leistungsmessungen.",
+        proj5_title: "Glasfaser",
+        proj5_desc: "Fasertypen, Steckverbinder, Spleißen und optische Leistungsmessungen.",
         proj6_title: "Persönliches Web-Portfolio",
         proj6_desc: "Gestaltung und Entwicklung dieses Portfolios in HTML, CSS und JavaScript zur Präsentation meines Werdegangs, meiner Fähigkeiten und Leistungen.",
         btn_project: "Projekt ansehen",
@@ -161,7 +200,7 @@ const translations = {
         ph_message: "Ihre Nachricht...",
         btn_send: "Nachricht senden",
         footer_faq: "FAQ",
-        footer_copy: "© 2026 G. El-sayed | Alle Rechte vorbehalten",
+        footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | Alle Rechte vorbehalten",
         stats_title_span: "Statistiken",
         stats_day: "Letzter Tag",
         stats_week: "Letzte Woche",
@@ -213,7 +252,7 @@ function applyLanguage(lang) {
 // ==========================================================================
 const clickSound = new Audio('click.wav');
 
-document.querySelectorAll('a, button, input[type="submit"], .btn, .gradient-btn').forEach(el => {
+document.querySelectorAll('input[type="submit"], .btn, .gradient-btn').forEach(el => {
     el.addEventListener('click', () => {
         clickSound.currentTime = 0;
         clickSound.play().catch(() => {});
@@ -232,48 +271,38 @@ function formatDate(date) {
     return `${y}-${m}-${d}`;
 }
 
-async function fetchCount(path) {
+// GoatCounter : /counter/TOTAL.json = total du site, avec ?start=...&end=... (AAAA-MM-JJ) pour une période
+async function fetchCount(start, end) {
+    const params = new URLSearchParams();
+    if (start) params.set('start', formatDate(start));
+    if (end) params.set('end', formatDate(end));
+    const q = params.toString() ? `?${params}` : '';
     try {
-        const res = await fetch(`https://${GOAT_CODE}.goatcounter.com/counter/${path}.json`);
+        const res = await fetch(`https://${GOAT_CODE}.goatcounter.com/counter/TOTAL.json${q}`);
         if (res.ok) {
             const data = await res.json();
-            return data.count ?? '0';
+            return data.count ?? '--';
         }
     } catch (e) {}
-    return '0';
+    return '--';
 }
 
 async function fetchStats() {
     const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(today.getDate() - 1);
+    const daysAgo = n => { const d = new Date(today); d.setDate(d.getDate() - n); return d; };
+    const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
 
-    const weekAgo = new Date(today);
-    weekAgo.setDate(today.getDate() - 7);
+    const [day, week, month, total] = await Promise.all([
+        fetchCount(daysAgo(1), daysAgo(1)),   // Hier
+        fetchCount(daysAgo(7), today),        // 7 derniers jours
+        fetchCount(monthStart, today),        // Ce mois-ci
+        fetchCount()                          // Total
+    ]);
 
-    const monthStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
-
-    // Hier
-    const dayCount = await fetchCount(formatDate(yesterday));
-    document.getElementById('visitors-day').textContent = dayCount;
-
-    // 7 derniers jours — somme des 7 derniers jours
-    let weekTotal = 0;
-    for (let i = 1; i <= 7; i++) {
-        const d = new Date(today);
-        d.setDate(today.getDate() - i);
-        const c = await fetchCount(formatDate(d));
-        weekTotal += parseInt(c) || 0;
-    }
-    document.getElementById('visitors-week').textContent = weekTotal;
-
-    // Ce mois
-    const monthCount = await fetchCount(monthStr);
-    document.getElementById('visitors-month').textContent = monthCount;
-
-    // Total
-    const totalCount = await fetchCount('TOTAL');
-    document.getElementById('visitors-total').textContent = totalCount;
+    document.getElementById('visitors-day').textContent = day;
+    document.getElementById('visitors-week').textContent = week;
+    document.getElementById('visitors-month').textContent = month;
+    document.getElementById('visitors-total').textContent = total;
 }
 
 // Lancer au chargement et actualiser toutes les 5 minutes
