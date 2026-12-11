@@ -14,7 +14,7 @@
   --bg-color: #000000;
   --second-bg-color: #000000;
   --text-color: white;
-  --main-color: #ff7a00;
+  --main-color: #e27b36;
 }
 
 html {
@@ -71,7 +71,7 @@ section {
 }
 
 span {
-  background: linear-gradient(270deg, #ffa400 10%, #ff6a00 100%);
+  background: linear-gradient(270deg, #eb9a45 10%, #dd6f2e 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -134,7 +134,7 @@ span {
   font-size: clamp(1.4rem, 1.6vw, 1.8rem);
   padding: 1rem 2rem;
   border-radius: 3rem;
-  background: linear-gradient(270deg, #ffa400 10%, #ff6a00 100%);
+  background: linear-gradient(270deg, #eb9a45 10%, #dd6f2e 100%);
   letter-spacing: 1px;
   cursor: pointer;
   transition: 0.3s ease-in-out;
@@ -808,7 +808,7 @@ span {
 .stat-info span {
   font-size: clamp(3.5rem, 5vw, 6rem);
   font-weight: 900;
-  background: linear-gradient(270deg, #ffa400 10%, #ff6a00 100%);
+  background: linear-gradient(270deg, #eb9a45 10%, #dd6f2e 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -868,8 +868,8 @@ section, .footer { position: relative; z-index: 1; }
 @keyframes shadowpulse { 0%, 100% { transform: scaleX(1); opacity: .9; } 50% { transform: scaleX(.6); opacity: .5; } }
 .project-visual {
   display: flex; justify-content: center; align-items: center; width: 100%; height: 20rem; flex-shrink: 0;
-  border-radius: 2rem; border: 1px solid rgba(255, 122, 0, .25);
-  background: radial-gradient(circle at 50% 40%, rgba(255, 122, 0, .3), transparent 65%), #0d0d0d;
+  border-radius: 2rem; border: 1px solid rgba(226, 123, 54, .25);
+  background: radial-gradient(circle at 50% 40%, rgba(226, 123, 54, .3), transparent 65%), #0d0d0d;
 }
 .project-visual.has-img { height: auto; border: 0; background: none; }
 
@@ -877,8 +877,8 @@ section, .footer { position: relative; z-index: 1; }
 .cube-scene { --s: clamp(17rem, 22vw, 26rem); width: var(--s); height: var(--s); perspective: 90rem; margin: 0 auto; }
 .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: cube 16s linear infinite; }
 .cube div { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--s) * .4); color: var(--main-color);
-  background: rgba(255, 122, 0, .08); border: 2px solid var(--main-color);
-  box-shadow: inset 0 0 3rem rgba(255, 122, 0, .3), 0 0 2.5rem rgba(255, 122, 0, .25); }
+  background: rgba(226, 123, 54, .08); border: 2px solid var(--main-color);
+  box-shadow: inset 0 0 3rem rgba(226, 123, 54, .3), 0 0 2.5rem rgba(226, 123, 54, .25); }
 .cube .f1 { transform: translateZ(calc(var(--s) / 2)); }
 .cube .f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
 .cube .f3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
@@ -891,7 +891,7 @@ section, .footer { position: relative; z-index: 1; }
 .home-img { position: relative; display: block; width: fit-content; animation: heroFloat 6s ease-in-out infinite; }
 .home-img img { display: block; }
 .home-img::before { content: ""; position: absolute; inset: -1.4rem; border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0 55%, var(--main-color) 85%, #ff6a00 100%);
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--main-color) 85%, #dd6f2e 100%);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
   animation: spin 5s linear infinite; }
@@ -933,18 +933,18 @@ section, .footer { position: relative; z-index: 1; }
    LUMIÈRE ADOUCIE + PROFONDEUR 3D PARTOUT + SATELLITES AUTOUR DE LA PHOTO
    ========================================================================== */
 body { overflow-x: hidden; }
-.btn { box-shadow: 0 0 8px rgba(255, 122, 0, .35); }
-.btn:hover { box-shadow: 0 0 14px rgba(255, 122, 0, .5); }
+.btn { box-shadow: 0 0 8px rgba(226, 123, 54, .35); }
+.btn:hover { box-shadow: 0 0 14px rgba(226, 123, 54, .5); }
 .btn-group a:nth-of-type(2) { box-shadow: none; }
-.btn-group a:nth-of-type(2):hover { box-shadow: 0 0 12px rgba(255, 122, 0, .4); }
-.social-icons a:hover { box-shadow: 0 0 12px rgba(255, 122, 0, .5); }
-.home-img img { box-shadow: 0 0 10px rgba(255, 122, 0, .35); }
-.home-img img:hover { box-shadow: 0 0 18px rgba(255, 122, 0, .5); }
+.btn-group a:nth-of-type(2):hover { box-shadow: 0 0 12px rgba(226, 123, 54, .4); }
+.social-icons a:hover { box-shadow: 0 0 12px rgba(226, 123, 54, .5); }
+.home-img img { box-shadow: 0 0 10px rgba(226, 123, 54, .35); }
+.home-img img:hover { box-shadow: 0 0 18px rgba(226, 123, 54, .5); }
 .home-img::before { opacity: .7; }
-.project-card, .stat-card, .dev-card { box-shadow: 0 0 6px rgba(255, 122, 0, .3); }
-.project-card:hover, .stat-card:hover, .dev-card:hover { box-shadow: 0 0 14px rgba(255, 122, 0, .45); }
-.project-visual { background: radial-gradient(circle at 50% 40%, rgba(255, 122, 0, .14), transparent 65%), #0d0d0d; }
-.cube div { box-shadow: inset 0 0 2rem rgba(255, 122, 0, .18), 0 0 1rem rgba(255, 122, 0, .15); }
+.project-card, .stat-card, .dev-card { box-shadow: 0 0 6px rgba(226, 123, 54, .3); }
+.project-card:hover, .stat-card:hover, .dev-card:hover { box-shadow: 0 0 14px rgba(226, 123, 54, .45); }
+.project-visual { background: radial-gradient(circle at 50% 40%, rgba(226, 123, 54, .14), transparent 65%), #0d0d0d; }
+.cube div { box-shadow: inset 0 0 2rem rgba(226, 123, 54, .18), 0 0 1rem rgba(226, 123, 54, .15); }
 
 /* Profondeur : le contenu des cartes ressort quand elles s'inclinent */
 .services-container, .projects-box, .dev-grid, .stats-container { perspective: 120rem; }
@@ -956,7 +956,7 @@ body { overflow-x: hidden; }
 .reveal.in { opacity: 1; translate: 0 0; rotate: x 0deg; scale: 1; }
 
 /* Icône de secours (avant que le JS construise la version 3D) */
-.icon3d > i { display: grid; place-items: center; width: 100%; height: 100%; font-size: 8.4rem; color: #ffa133; }
+.icon3d > i { display: grid; place-items: center; width: 100%; height: 100%; font-size: 8.4rem; color: #f0a15a; }
 .stat-card .icon3d { width: 5rem; height: 5rem; }
 .stat-card .icon3d .i3 i, .stat-card .icon3d > i { font-size: 4.2rem; }
 .stat-card .icon3d::after { display: none; }
@@ -1007,7 +1007,7 @@ html, body { background: #000; }
 .about, .projects, .services, .dev, .contact, .stats-section { background: transparent; }
 .footer { background: #000; }
 .header { background: rgba(0, 0, 0, .96); }
-.project-visual { background: radial-gradient(circle at 50% 40%, rgba(255, 122, 0, .10), transparent 65%), #000; }
+.project-visual { background: radial-gradient(circle at 50% 40%, rgba(226, 123, 54, .10), transparent 65%), #000; }
 
 /* ==========================================================================
    NOIR BRUT : noir pur partout, sans voile ni halo orange

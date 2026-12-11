@@ -54,13 +54,13 @@ const translations = {
         stats_title: "Visites du <span>site</span>",
         proj_intro: "Quelques travaux pratiques que j'ai réalisés.",
         btn_contact: "Me contacter",
-        dv3_d: "J'écris des scripts Shell pour automatiser des tâches sous Linux.",
-        dv3_t: "Scripts Linux",
-        dv2_d: "Je programme des tâches qui se lancent toutes seules sur Android.",
+        dv3_d: "Scripts Shell sous Linux et scripts sous Windows pour automatiser des tâches.",
+        dv3_t: "Scripts Linux et Windows",
+        dv2_d: "Mise en place de tâches automatisées sur Android.",
         dv2_t: "Automatisation Android",
-        dv1_d: "Je crée et je teste des applications Android avec Kotlin et Flutter.",
+        dv1_d: "Conception et tests d'applications Android avec Kotlin et Flutter.",
         dv1_t: "Applications Android",
-        dev_intro: "Mes projets personnels autour d'Android et de Linux.",
+        dev_intro: "Mes projets personnels autour d'Android, de Linux et de Windows.",
         dev_title: "Développement et <span>automatisation</span>",
         btn_work: "Voir mes travaux",
         hero_dev: "Je conçois aussi des applications Android, de l'automatisation et des scripts Linux →",
@@ -89,22 +89,22 @@ const translations = {
         srv1_title: "Informatique",
         srv1_desc: "Réparation d'ordinateurs, installation de Windows et de Linux, dépannage.",
         srv2_title: "Réseaux et Wi-Fi",
-        srv2_desc: "Installation de réseaux locaux et Wi-Fi, avec du matériel Ubiquiti, MikroTik et TP-Link.",
-        srv3_title: "Télécoms et fibre optique",
-        srv3_desc: "Préparation, soudure et raccordement de fibres optiques.",
+        srv2_desc: "Installation et dépannage de réseaux locaux et Wi-Fi.",
+        srv3_title: "Fibre optique",
+        srv3_desc: "Soudure de fibres optiques.",
         projects_title: "Mes <span>travaux</span>",
         proj1_title: "Réparation d'ordinateurs",
-        proj1_desc: "Je trouve la panne, je répare ou je remplace la pièce, puis je teste que tout fonctionne.",
+        proj1_desc: "Diagnostic et réparation de pannes matérielles sur ordinateurs de bureau et portables : remplacement de composants, nettoyage et tests de stabilité.",
         proj2_title: "Installation de Windows et Linux",
-        proj2_desc: "J'installe le système, je prépare le disque et je règle les paramètres de départ.",
-        proj3_title: "Câbles réseau RJ45",
-        proj3_desc: "Je fabrique des câbles réseau, je branche des prises murales et je teste le signal.",
+        proj2_desc: "Installation et configuration de Windows 10/11 et de distributions Linux, partitionnement du disque et paramétrage après installation.",
+        proj3_title: "Câblage réseau RJ45",
+        proj3_desc: "Sertissage de câbles RJ45 droits et croisés, raccordement de prises murales et test de continuité avec un testeur de câble.",
         proj4_title: "Réseau local (LAN)",
-        proj4_desc: "Je relie plusieurs ordinateurs pour qu'ils communiquent et partagent des fichiers.",
-        proj5_title: "Fibre optique",
-        proj5_desc: "Je prépare et je raccorde des fibres, puis je mesure la qualité du signal.",
+        proj4_desc: "Mise en place d'un réseau local : adressage IP, connexion de plusieurs postes, partage de ressources et tests de connectivité.",
+        proj5_title: "Soudure de fibre optique",
+        proj5_desc: "Soudure par fusion de fibres optiques.",
         proj6_title: "Ce site portfolio",
-        proj6_desc: "J'ai créé ce site en HTML, CSS et JavaScript pour présenter mon travail.",
+        proj6_desc: "Conception de ce portfolio en HTML, CSS et JavaScript pour présenter mon travail.",
         btn_project: "Voir le projet",
         contact_title: "Me <span>contacter</span>",
         ph_name: "Votre nom",
@@ -130,13 +130,13 @@ const translations = {
         stats_title: "Site <span>visits</span>",
         proj_intro: "A few hands-on jobs I have done.",
         btn_contact: "Contact me",
-        dv3_d: "I write Shell scripts to automate tasks on Linux.",
-        dv3_t: "Linux scripts",
-        dv2_d: "I set up tasks that run by themselves on Android.",
+        dv3_d: "Shell scripts on Linux and scripts on Windows to automate tasks.",
+        dv3_t: "Linux and Windows scripts",
+        dv2_d: "Setting up automated tasks on Android.",
         dv2_t: "Android automation",
-        dv1_d: "I build and test Android apps with Kotlin and Flutter.",
+        dv1_d: "Design and testing of Android apps with Kotlin and Flutter.",
         dv1_t: "Android apps",
-        dev_intro: "My personal projects around Android and Linux.",
+        dev_intro: "My personal projects around Android, Linux and Windows.",
         dev_title: "Development and <span>automation</span>",
         btn_work: "See my work",
         hero_dev: "I also build Android apps, automation and Linux scripts →",
@@ -165,22 +165,22 @@ const translations = {
         srv1_title: "Computers",
         srv1_desc: "Computer repair, Windows and Linux installation, troubleshooting.",
         srv2_title: "Networks and Wi-Fi",
-        srv2_desc: "Setting up local networks and Wi-Fi, with Ubiquiti, MikroTik and TP-Link equipment.",
-        srv3_title: "Telecoms and fiber optics",
-        srv3_desc: "Preparing, splicing and connecting optical fibers.",
+        srv2_desc: "Setting up and troubleshooting local networks and Wi-Fi.",
+        srv3_title: "Fiber optics",
+        srv3_desc: "Fiber optic splicing.",
         projects_title: "My <span>work</span>",
         proj1_title: "Computer repair",
-        proj1_desc: "I find the fault, repair or replace the part, then test that everything works.",
+        proj1_desc: "Diagnosis and repair of hardware faults on desktop and laptop computers: component replacement, cleaning and stability tests.",
         proj2_title: "Windows and Linux installation",
-        proj2_desc: "I install the system, prepare the disk and set the first settings.",
-        proj3_title: "RJ45 network cables",
-        proj3_desc: "I make network cables, connect wall sockets and test the signal.",
+        proj2_desc: "Installation and configuration of Windows 10/11 and Linux distributions, disk partitioning and post-installation setup.",
+        proj3_title: "RJ45 network cabling",
+        proj3_desc: "Crimping of straight and crossover RJ45 cables, wall socket connection and continuity testing with a cable tester.",
         proj4_title: "Local network (LAN)",
-        proj4_desc: "I connect several computers so they can talk to each other and share files.",
-        proj5_title: "Fiber optics",
-        proj5_desc: "I prepare and connect fibers, then measure the signal quality.",
+        proj4_desc: "Local network setup: IP addressing, connecting several workstations, resource sharing and connectivity tests.",
+        proj5_title: "Fiber optic splicing",
+        proj5_desc: "Fusion splicing of optical fibers.",
         proj6_title: "This portfolio website",
-        proj6_desc: "I built this site with HTML, CSS and JavaScript to present my work.",
+        proj6_desc: "Design of this portfolio in HTML, CSS and JavaScript to present my work.",
         btn_project: "View Project",
         contact_title: "Contact <span>me</span>",
         ph_name: "Your name",
@@ -206,13 +206,13 @@ const translations = {
         stats_title: "Besuche der <span>Website</span>",
         proj_intro: "Einige praktische Arbeiten, die ich gemacht habe.",
         btn_contact: "Kontakt aufnehmen",
-        dv3_d: "Ich schreibe Shell-Skripte, um Aufgaben unter Linux zu automatisieren.",
-        dv3_t: "Linux-Skripte",
-        dv2_d: "Ich richte Aufgaben ein, die auf Android von selbst laufen.",
+        dv3_d: "Shell-Skripte unter Linux und Skripte unter Windows zur Automatisierung von Aufgaben.",
+        dv3_t: "Linux- und Windows-Skripte",
+        dv2_d: "Einrichtung automatisierter Aufgaben auf Android.",
         dv2_t: "Android-Automatisierung",
-        dv1_d: "Ich baue und teste Android-Apps mit Kotlin und Flutter.",
+        dv1_d: "Entwurf und Tests von Android-Apps mit Kotlin und Flutter.",
         dv1_t: "Android-Apps",
-        dev_intro: "Meine persönlichen Projekte rund um Android und Linux.",
+        dev_intro: "Meine persönlichen Projekte rund um Android, Linux und Windows.",
         dev_title: "Entwicklung und <span>Automatisierung</span>",
         btn_work: "Meine Arbeiten ansehen",
         hero_dev: "Ich entwickle auch Android-Apps, Automatisierungen und Linux-Skripte →",
@@ -241,22 +241,22 @@ const translations = {
         srv1_title: "Computer",
         srv1_desc: "Computerreparatur, Installation von Windows und Linux, Fehlerbehebung.",
         srv2_title: "Netzwerke und WLAN",
-        srv2_desc: "Aufbau lokaler Netzwerke und WLAN, mit Geräten von Ubiquiti, MikroTik und TP-Link.",
-        srv3_title: "Telekom und Glasfaser",
-        srv3_desc: "Vorbereiten, Spleißen und Anschließen von Glasfasern.",
+        srv2_desc: "Aufbau und Fehlerbehebung lokaler Netzwerke und WLAN.",
+        srv3_title: "Glasfaser",
+        srv3_desc: "Spleißen von Glasfasern.",
         projects_title: "Meine <span>Arbeiten</span>",
         proj1_title: "Computerreparatur",
-        proj1_desc: "Ich finde den Fehler, repariere oder tausche das Teil und teste, ob alles läuft.",
+        proj1_desc: "Diagnose und Reparatur von Hardwarefehlern an Desktop- und Laptop-Computern: Austausch von Komponenten, Reinigung und Stabilitätstests.",
         proj2_title: "Windows- und Linux-Installation",
-        proj2_desc: "Ich installiere das System, bereite die Festplatte vor und stelle die Grundeinstellungen ein.",
-        proj3_title: "RJ45-Netzwerkkabel",
-        proj3_desc: "Ich fertige Netzwerkkabel, schließe Wanddosen an und teste das Signal.",
+        proj2_desc: "Installation und Konfiguration von Windows 10/11 und Linux-Distributionen, Partitionierung der Festplatte und Einrichtung nach der Installation.",
+        proj3_title: "RJ45-Netzwerkverkabelung",
+        proj3_desc: "Crimpen von geraden und gekreuzten RJ45-Kabeln, Anschluss von Wanddosen und Durchgangsprüfung mit einem Kabeltester.",
         proj4_title: "Lokales Netzwerk (LAN)",
-        proj4_desc: "Ich verbinde mehrere Computer, damit sie miteinander sprechen und Dateien teilen.",
-        proj5_title: "Glasfaser",
-        proj5_desc: "Ich bereite Fasern vor, schließe sie an und messe die Signalqualität.",
+        proj4_desc: "Einrichtung eines lokalen Netzwerks: IP-Adressierung, Anbindung mehrerer Arbeitsplätze, Ressourcenfreigabe und Verbindungstests.",
+        proj5_title: "Glasfaser spleißen",
+        proj5_desc: "Fusionsspleißen von Glasfasern.",
         proj6_title: "Diese Portfolio-Website",
-        proj6_desc: "Ich habe diese Seite mit HTML, CSS und JavaScript gebaut, um meine Arbeit zu zeigen.",
+        proj6_desc: "Entwurf dieses Portfolios mit HTML, CSS und JavaScript, um meine Arbeit zu zeigen.",
         btn_project: "Projekt ansehen",
         contact_title: "Kontakt <span>aufnehmen</span>",
         ph_name: "Ihr Name",
@@ -442,11 +442,11 @@ if (SHOW_PROJECT_IMAGES) {
 // ICÔNES 3D : quelques couches empilées (volume) qui se balancent
 // ==========================================================================
 document.querySelectorAll('.icon3d').forEach(el => {
-    const ic = el.dataset.icon, front = el.dataset.front || '#ffa133';
+    const ic = el.dataset.icon, front = el.dataset.front || '#f0a15a';
     const n = el.closest('.orbit, .stat-card') ? 3 : 5;
     const step = 12 / (n - 1);
     const layers = Array.from({ length: n }, (_, k) =>
-        `<i class="bx ${ic}" style="transform:translateZ(${(-k * step).toFixed(1)}px);color:color-mix(in srgb, ${front}, #2e1200 ${Math.round(k * 80 / (n - 1))}%)"></i>`).join('');
+        `<i class="bx ${ic}" style="transform:translateZ(${(-k * step).toFixed(1)}px);color:color-mix(in srgb, ${front}, #2a1408 ${Math.round(k * 80 / (n - 1))}%)"></i>`).join('');
     el.innerHTML = `<div class="i3" style="animation-delay:${-(Math.random() * 4).toFixed(2)}s">${layers}</div>`;
 });
 
@@ -561,7 +561,7 @@ function countUp(id, val) {
             if (p.y < 0 || p.y > h) p.vy *= -1;
         }
         const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
-        ctx.fillStyle = 'rgba(255,140,0,.65)';
+        ctx.fillStyle = 'rgba(236,140,70,.5)';
         ctx.beginPath();
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i];
@@ -576,11 +576,11 @@ function countUp(id, val) {
         }
         ctx.fill();
         for (let l = 0; l < 4; l++) {
-            ctx.strokeStyle = `rgba(255, 122, 0,${(0.07 + l * 0.07).toFixed(2)})`;
+            ctx.strokeStyle = `rgba(226, 123, 54,${(0.07 + l * 0.07).toFixed(2)})`;
             ctx.stroke(paths[l]);
         }
         if (ptr.x > 0) {
-            ctx.strokeStyle = 'rgba(255,170,60,.4)';
+            ctx.strokeStyle = 'rgba(240,170,100,.35)';
             ctx.beginPath();
             for (const a of pts) if (Math.hypot(a.x - ptr.x, a.y - ptr.y) < PTR) { ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); }
             ctx.stroke();
