@@ -6,13 +6,13 @@
     <title>LS4YEDTECH | GBADAMASSI El-sayed | Portfolio</title>
     <meta name="description" content="LS4YEDTECH : technicien polyvalent à Lomé (Togo) – informatique, réseaux, fibre optique, vidéosurveillance, électricité et énergie solaire.">
     <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/Ls4yed/ls4yed.github.io/main/favicon.ico">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preload" href="https://unpkg.com/boxicons@2.1.4/fonts/boxicons.woff2" as="font" type="font/woff2" crossorigin>
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
-    <div class="blob b1" aria-hidden="true"></div>
-    <div class="blob b2" aria-hidden="true"></div>
 
     <header class="header">
         <a href="#home" class="logo">
@@ -73,7 +73,7 @@
         </div>
 
         <div class="home-img">
-            <img src="image.jpg" alt="GBADAMASSI El-sayed - Photo de profil">
+            <img fetchpriority="high" decoding="async" src="image.jpg" alt="GBADAMASSI El-sayed - Photo de profil">
             <div class="orbit" aria-hidden="true">
                 <div class="orbit-item" style="--a:0deg"><div class="up"><div class="icon3d" data-icon="bx-desktop"><i class="bx bx-desktop"></i></div></div></div>
                 <div class="orbit-item" style="--a:60deg"><div class="up"><div class="icon3d" data-icon="bx-network-chart"><i class="bx bx-network-chart"></i></div></div></div>
@@ -297,6 +297,6 @@
 
     <script data-goatcounter="https://ls4yed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>

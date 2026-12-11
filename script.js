@@ -415,12 +415,14 @@ if (SHOW_PROJECT_IMAGES) {
 }
 
 // ==========================================================================
-// ICÔNES 3D : empilement de couches (volume) qui se balance en continu
+// ICÔNES 3D : quelques couches empilées (volume) qui se balancent
 // ==========================================================================
 document.querySelectorAll('.icon3d').forEach(el => {
     const ic = el.dataset.icon, front = el.dataset.front || '#ffa869';
-    const layers = Array.from({ length: 9 }, (_, k) =>
-        `<i class="bx ${ic}" style="transform:translateZ(${-k * 1.5}px);color:color-mix(in srgb, ${front}, #2a0d03 ${k * 11}%)"></i>`).join('');
+    const n = el.closest('.orbit, .stat-card') ? 3 : 5;
+    const step = 12 / (n - 1);
+    const layers = Array.from({ length: n }, (_, k) =>
+        `<i class="bx ${ic}" style="transform:translateZ(${(-k * step).toFixed(1)}px);color:color-mix(in srgb, ${front}, #2a0d03 ${Math.round(k * 80 / (n - 1))}%)"></i>`).join('');
     el.innerHTML = `<div class="i3" style="animation-delay:${-(Math.random() * 4).toFixed(2)}s">${layers}</div>`;
 });
 
@@ -432,7 +434,7 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
     const el = en.target;
     el.classList.add('in');
     io.unobserve(el);
-    setTimeout(() => { el.style.transitionDelay = ''; }, 1500);
+    setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, 1700);
 }), { threshold: 0.12 });
 document.querySelectorAll('.heading, .section-intro, .about-img, .about-content, .service-box, .dev-card, .project-card, .stat-card, .contact form').forEach(el => {
     el.classList.add('reveal');
@@ -444,13 +446,21 @@ document.querySelectorAll('.heading, .section-intro, .about-img, .about-content,
 // INCLINAISON 3D DES CARTES (souris ou doigt)
 // ==========================================================================
 document.querySelectorAll('.service-box, .project-card, .dev-card, .stat-card').forEach(card => {
+    let raf = 0, rect = null, ex = 0, ey = 0;
+    card.addEventListener('pointerenter', () => { rect = card.getBoundingClientRect(); card.classList.add('tilting'); });
     card.addEventListener('pointermove', e => {
-        if (!motion) return;
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(80rem) rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) scale(1.02)`;
+        ex = e.clientX; ey = e.clientY;
+        if (raf || !rect) return;
+        raf = requestAnimationFrame(() => {
+            raf = 0;
+            if (!rect) return;
+            const x = (ex - rect.left) / rect.width - 0.5, y = (ey - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(80rem) rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) scale(1.02)`;
+        });
     });
-    ['pointerleave', 'pointercancel'].forEach(ev => card.addEventListener(ev, () => { card.style.transform = ''; }));
+    ['pointerleave', 'pointercancel'].forEach(ev => card.addEventListener(ev, () => {
+        rect = null; card.style.transform = ''; card.classList.remove('tilting');
+    }));
 });
 
 // ==========================================================================
@@ -487,30 +497,31 @@ function countUp(id, val) {
 }
 
 // ==========================================================================
-// ARRIÈRE-PLAN ANIMÉ : réseau de points reliés qui réagit au doigt / à la souris
+// ARRIÈRE-PLAN ANIMÉ : réseau de points reliés (léger, en pause pendant le défilement)
 // ==========================================================================
 (function () {
     const c = document.getElementById('bg-canvas');
     if (!c) return;
     const ctx = c.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const LINK = 150 * 150, PTR = 170;
+    const LINK = 130 * 130, PTR = 150, FRAME = 1000 / 30;
     const ptr = { x: -999, y: -999 };
-    let w = 0, h = 0, pts = [], running = false;
+    let w = 0, h = 0, pts = [], running = false, last = 0, lastScroll = 0;
 
-    window.addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; });
-    ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => { ptr.x = ptr.y = -999; }));
+    window.addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
+    ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => { ptr.x = ptr.y = -999; }, { passive: true }));
+    window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
 
     function resize() {
-        const widthChanged = innerWidth !== w;
-        w = innerWidth; h = innerHeight;
-        c.width = w * dpr; c.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (widthChanged || !pts.length) {
-            const n = Math.min(90, Math.round(w * h / 12000));
+        // on ignore les changements de hauteur seuls (barre d'adresse du téléphone qui apparaît / disparaît)
+        if (w && innerWidth === w && innerHeight <= h) return;
+        w = innerWidth; h = Math.max(innerHeight, h);
+        c.width = w; c.height = h;
+        c.style.height = h + 'px';
+        const n = Math.min(55, Math.round(w * h / 17000));
+        if (pts.length !== n) {
             pts = Array.from({ length: n }, () => ({
                 x: Math.random() * w, y: Math.random() * h,
-                vx: (Math.random() - .5) * .9, vy: (Math.random() - .5) * .9
+                vx: (Math.random() - .5) * 1.1, vy: (Math.random() - .5) * 1.1
             }));
         }
         draw();
@@ -519,42 +530,56 @@ function countUp(id, val) {
     function draw() {
         ctx.clearRect(0, 0, w, h);
         for (const p of pts) {
-            if (motion) {
-                p.x += p.vx; p.y += p.vy;
-                const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy);
-                if (d < PTR && d > 1) { p.x += dx / d * 0.6; p.y += dy / d * 0.6; }
-            }
+            p.x += p.vx; p.y += p.vy;
+            const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy);
+            if (d < PTR && d > 1) { p.x += dx / d * 0.7; p.y += dy / d * 0.7; }
             if (p.x < 0 || p.x > w) p.vx *= -1;
             if (p.y < 0 || p.y > h) p.vy *= -1;
         }
+        const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+        ctx.fillStyle = 'rgba(255,120,40,.6)';
+        ctx.beginPath();
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i];
-            ctx.fillStyle = 'rgba(255,120,40,.6)';
-            ctx.beginPath(); ctx.arc(a.x, a.y, 2.2, 0, 6.283); ctx.fill();
+            ctx.moveTo(a.x + 2, a.y); ctx.arc(a.x, a.y, 2, 0, 6.283);
             for (let j = i + 1; j < pts.length; j++) {
                 const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
                 if (d < LINK) {
-                    ctx.strokeStyle = `rgba(234,88,12,${(0.28 * (1 - d / LINK)).toFixed(3)})`;
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                    const lv = Math.min(3, Math.floor((1 - d / LINK) * 4));
+                    paths[lv].moveTo(a.x, a.y); paths[lv].lineTo(b.x, b.y);
                 }
             }
-            const pd = Math.hypot(a.x - ptr.x, a.y - ptr.y);
-            if (pd < PTR) {
-                ctx.strokeStyle = `rgba(255,160,80,${(0.45 * (1 - pd / PTR)).toFixed(3)})`;
-                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); ctx.stroke();
-            }
+        }
+        ctx.fill();
+        for (let l = 0; l < 4; l++) {
+            ctx.strokeStyle = `rgba(234,88,12,${(0.07 + l * 0.07).toFixed(2)})`;
+            ctx.stroke(paths[l]);
+        }
+        if (ptr.x > 0) {
+            ctx.strokeStyle = 'rgba(255,160,80,.35)';
+            ctx.beginPath();
+            for (const a of pts) if (Math.hypot(a.x - ptr.x, a.y - ptr.y) < PTR) { ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); }
+            ctx.stroke();
         }
     }
 
-    function loop() {
-        if (!motion || document.hidden) { running = false; return; }
-        draw();
+    function loop(now) {
+        if (document.hidden) { running = false; return; }
         requestAnimationFrame(loop);
+        if (now - last < FRAME || now - lastScroll < 150) return;   // 30 i/s max, pause pendant le défilement
+        last = now;
+        draw();
     }
-    window.startBg = function () { if (!running && motion) { running = true; requestAnimationFrame(loop); } else if (!motion) draw(); };
+    window.startBg = function () { if (!running) { running = true; requestAnimationFrame(loop); } };
 
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', window.startBg);
     resize();
     window.startBg();
 })();
+
+// ==========================================================================
+// ANIMATIONS EN PAUSE QUAND L'ÉLÉMENT N'EST PAS À L'ÉCRAN
+// ==========================================================================
+const pauseIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px' });
+document.querySelectorAll('.icon3d, .cube-scene, .home-img').forEach(el => pauseIO.observe(el));
