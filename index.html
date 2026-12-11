@@ -8,10 +8,13 @@
     <title>LS4YEDTECH | GBADAMASSI El-sayed | Portfolio</title>
     <meta name="description" content="LS4YEDTECH : technicien polyvalent à Lomé (Togo) – informatique, réseaux, fibre optique, vidéosurveillance, électricité et énergie solaire.">
     <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/Ls4yed/ls4yed.github.io/main/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="preload" href="https://unpkg.com/boxicons@2.1.4/fonts/boxicons.woff2" as="font" type="font/woff2" crossorigin>
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -21,7 +24,7 @@
             LS4YED<span>TECH</span>
         </a>
 
-        <i class="bx bx-menu" id="menu-icon"></i>
+        <i class="bx bx-menu" id="menu-icon" role="button" tabindex="0" aria-label="Menu"></i>
 
         <nav class="navbar">
             <a href="#home" data-i18n="nav_home">Accueil</a>
@@ -33,19 +36,19 @@
 
         <div class="header-right">
             <div class="lang-switcher" id="lang-switcher">
-                <div class="lang-selected">
+                <div class="lang-selected" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
                     <img src="https://flagcdn.com/w20/fr.png" alt="FR" class="flag-img">
                     <span>FR</span>
                     <i class="bx bx-chevron-down"></i>
                 </div>
-                <ul class="lang-dropdown">
-                    <li data-lang="fr">
+                <ul class="lang-dropdown" role="listbox">
+                    <li data-lang="fr" role="option">
                         <img src="https://flagcdn.com/w20/fr.png" alt="FR" class="flag-img"> FR
                     </li>
-                    <li data-lang="en">
+                    <li data-lang="en" role="option">
                         <img src="https://flagcdn.com/w20/gb.png" alt="EN" class="flag-img"> EN
                     </li>
-                    <li data-lang="de">
+                    <li data-lang="de" role="option">
                         <img src="https://flagcdn.com/w20/de.png" alt="DE" class="flag-img"> DE
                     </li>
                 </ul>
@@ -61,10 +64,10 @@
             <p class="typed-line"><span id="typed"></span><i class="caret"></i></p>
 
             <div class="social-icons">
-                <a href="https://github.com/Ls4yed" target="_blank" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-                <a href="https://www.linkedin.com/in/el-sayed-gbadamassi-44b7b0409/" target="_blank" aria-label="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
-                <a href="https://wa.me/22870146962" target="_blank" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
-                <a href="https://x.com/Ls4yed" target="_blank" aria-label="Twitter/X"><i class="bx bxl-twitter"></i></a>
+                <a href="https://github.com/Ls4yed" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+                <a href="https://www.linkedin.com/in/el-sayed-gbadamassi-44b7b0409/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bx bxl-linkedin-square"></i></a>
+                <a href="https://wa.me/22870146962" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
+                <a href="https://x.com/Ls4yed" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X"><i class="bx bxl-twitter"></i></a>
             </div>
 
             <div class="btn-group">
@@ -111,7 +114,6 @@
         <h2 class="heading" data-i18n="domains_title">Mes <span>services</span></h2>
 
         <div class="services-container">
-
             <div class="service-box">
                 <div class="service-info">
                     <div class="icon3d" data-icon="bx-desktop" data-front="#ffffff"><i class="bx bx-desktop"></i></div>
@@ -159,7 +161,6 @@
                     <p data-i18n="srv6_desc">Panneaux solaires, onduleurs et batteries.</p>
                 </div>
             </div>
-
         </div>
     </section>
 
@@ -184,7 +185,6 @@
             </div>
         </div>
     </section>
-
 
     <section class="projects" id="projects">
         <h2 class="heading" data-i18n="projects_title">Mes <span>travaux</span></h2>
@@ -226,10 +226,8 @@
                 <h3 data-i18n="proj6_title">Ce site portfolio</h3>
                 <p data-i18n="proj6_desc">Conception de ce portfolio en HTML, CSS et JavaScript pour présenter mon travail.</p>
             </div>
-
         </div>
     </section>
-
 
     <section class="contact" id="contact">
         <h2 class="heading" data-i18n="contact_title">Me <span>contacter</span></h2>
@@ -237,24 +235,23 @@
         <form action="https://formspree.io/f/xeeddqwk" method="POST">
             <div class="input-group">
                 <div class="input-box">
-                    <input type="text" name="name" data-i18n-placeholder="ph_name" placeholder="Nom complet" required>
-                    <input type="email" name="email" data-i18n-placeholder="ph_email" placeholder="Adresse email" required>
+                    <input type="text" name="name" data-i18n-placeholder="ph_name" placeholder="Votre nom" required>
+                    <input type="email" name="email" data-i18n-placeholder="ph_email" placeholder="Votre e-mail" required>
                 </div>
 
                 <div class="input-box">
-                    <input type="tel" name="phone" data-i18n-placeholder="ph_phone" placeholder="Numéro de téléphone">
+                    <input type="tel" name="phone" data-i18n-placeholder="ph_phone" placeholder="Votre téléphone (facultatif)">
                     <input type="text" name="subject" data-i18n-placeholder="ph_subject" placeholder="Sujet">
                 </div>
             </div>
 
             <div class="input-group-2">
                 <textarea name="message" data-i18n-placeholder="ph_message" placeholder="Votre message..." cols="30" rows="10" required></textarea>
-                <input type="submit" data-i18n-value="btn_send" value="Envoyer le message" class="btn">
+                <input type="submit" data-i18n-value="btn_send" value="Envoyer" class="btn">
             </div>
         </form>
     </section>
 
-    <!-- Section Statistiques -->
     <section class="stats-section" id="stats">
         <h2 class="heading" data-i18n="stats_title">Visites du <span>site</span></h2>
 
@@ -297,8 +294,7 @@
         <p class="copyright" data-i18n="footer_copy">© 2026 LS4YEDTECH · GBADAMASSI El-sayed</p>
     </footer>
 
-    <script data-goatcounter="https://ls4yed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-
-    <script src="script.js?v=9"></script>
+    <script data-goatcounter="https://ls4yed.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script src="script.js?v=10"></script>
 </body>
 </html>
