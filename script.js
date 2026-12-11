@@ -5,45 +5,41 @@
 // ==========================================================================
 const SHOW_PROJECT_IMAGES = false;
 
-// Respect des préférences système "réduire les animations"
-const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Animations toujours actives
+const motion = true;
 
 // ==========================================================================
 // MENU MOBILE
 // ==========================================================================
-const menuIcon = document.querySelector('#menu-icon');
-const navbar = document.querySelector('.navbar');
+let menuIcon = document.querySelector('#menu-icon');
+let navbar = document.querySelector('.navbar');
 
 function closeMenu() {
-    if (!menuIcon || !navbar) return;
     menuIcon.classList.remove('bx-x');
     navbar.classList.remove('active');
 }
 
-if (menuIcon && navbar) {
-    const toggleMenu = () => {
-        const sw = document.getElementById('lang-switcher');
-        if (sw) sw.classList.remove('open');
-        menuIcon.classList.toggle('bx-x');
-        navbar.classList.toggle('active');
+menuIcon.onclick = (e) => {
+    e.stopPropagation();
+    const sw = document.getElementById('lang-switcher');
+    if (sw) sw.classList.remove('open');
+    menuIcon.classList.toggle('bx-x');
+    navbar.classList.toggle('active');
+};
+
+// Clic en dehors du menu (zone vide, autre bouton...) : le menu se ferme
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.navbar, #menu-icon')) closeMenu();
+});
+window.addEventListener('scroll', () => { if (navbar.classList.contains('active')) closeMenu(); }, { passive: true });
+
+let navLinks = document.querySelectorAll('.navbar a');
+navLinks.forEach(link => {
+    link.onclick = () => {
+        menuIcon.classList.remove('bx-x');
+        navbar.classList.remove('active');
     };
-
-    menuIcon.addEventListener('click', toggleMenu);
-    menuIcon.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleMenu();
-        }
-    });
-
-    window.addEventListener('scroll', () => {
-        if (navbar.classList.contains('active')) closeMenu();
-    }, { passive: true });
-
-    navbar.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
-}
+});
 
 // ==========================================================================
 // TRADUCTIONS (FR / EN / DE)
@@ -67,6 +63,13 @@ const translations = {
         dev_intro: "Mes projets personnels autour d'Android, de Linux et de Windows.",
         dev_title: "Développement et <span>automatisation</span>",
         btn_work: "Voir mes travaux",
+        hero_dev: "Je conçois aussi des applications Android, de l'automatisation et des scripts Linux →",
+        nav_dev: "Développement",
+        digital_desc: "En parallèle de mes activités techniques, je conçois et expérimente des projets numériques : applications Android, automatisation et scripts Linux.",
+        digital_title: "Projets <span>numériques</span>",
+        sk_b: "Développement & automatisation",
+        sk_a: "Équipements & systèmes",
+        skills_title: "Mes <span>Compétences</span>",
         srv6_desc: "Panneaux solaires, onduleurs et batteries.",
         srv6_title: "Énergie solaire",
         srv5_desc: "Installations électriques, câblage et raccordements.",
@@ -74,9 +77,13 @@ const translations = {
         srv4_desc: "Caméras de surveillance, contrôle d'accès, biométrie et clôtures électriques.",
         srv4_title: "Sécurité électronique",
         domains_title: "Mes <span>services</span>",
+        nav_skills: "Compétences",
         home_title: "Bienvenue sur mon <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Technicien polyvalent",
+        home_desc: "Technicien basé à Lomé, au Togo.",
+        btn_hire: "M'embaucher",
         about_title: "À propos de <span>moi</span>",
+        about_title_span: "Moi",
         about_desc: "Je suis <strong>GBADAMASSI El-sayed</strong>, technicien polyvalent à Lomé, au Togo. <strong>LS4YEDTECH</strong> est ma marque personnelle : c'est le nom sous lequel je présente mon travail.",
         btn_readmore: "Voir mes services",
         srv1_title: "Informatique",
@@ -98,6 +105,7 @@ const translations = {
         proj5_desc: "Soudure par fusion de fibres optiques.",
         proj6_title: "Ce site portfolio",
         proj6_desc: "Conception de ce portfolio en HTML, CSS et JavaScript pour présenter mon travail.",
+        btn_project: "Voir le projet",
         contact_title: "Me <span>contacter</span>",
         ph_name: "Votre nom",
         ph_email: "Votre e-mail",
@@ -105,7 +113,9 @@ const translations = {
         ph_subject: "Sujet",
         ph_message: "Votre message...",
         btn_send: "Envoyer",
+        footer_faq: "FAQ",
         footer_copy: "© 2026 LS4YEDTECH · GBADAMASSI El-sayed",
+        stats_title_span: "Site",
         stats_day: "Hier",
         stats_week: "7 jours",
         stats_month: "Ce mois",
@@ -129,6 +139,13 @@ const translations = {
         dev_intro: "My personal projects around Android, Linux and Windows.",
         dev_title: "Development and <span>automation</span>",
         btn_work: "See my work",
+        hero_dev: "I also build Android apps, automation and Linux scripts →",
+        nav_dev: "Development",
+        digital_desc: "Alongside my technical work, I design and experiment with digital projects: Android apps, automation and Linux scripts.",
+        digital_title: "Digital <span>Projects</span>",
+        sk_b: "Development & automation",
+        sk_a: "Equipment & systems",
+        skills_title: "My <span>Skills</span>",
         srv6_desc: "Solar panels, inverters and batteries.",
         srv6_title: "Solar energy",
         srv5_desc: "Electrical installations, wiring and connections.",
@@ -136,9 +153,13 @@ const translations = {
         srv4_desc: "Security cameras, access control, biometrics and electric fences.",
         srv4_title: "Electronic security",
         domains_title: "My <span>services</span>",
+        nav_skills: "Skills",
         home_title: "Welcome to my <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Versatile technician",
+        home_desc: "Technician based in Lomé, Togo.",
+        btn_hire: "Hire Me",
         about_title: "About <span>me</span>",
+        about_title_span: "Me",
         about_desc: "I am <strong>GBADAMASSI El-sayed</strong>, a versatile technician in Lomé, Togo. <strong>LS4YEDTECH</strong> is my personal brand: it is the name under which I present my work.",
         btn_readmore: "See my services",
         srv1_title: "Computers",
@@ -160,6 +181,7 @@ const translations = {
         proj5_desc: "Fusion splicing of optical fibers.",
         proj6_title: "This portfolio website",
         proj6_desc: "Design of this portfolio in HTML, CSS and JavaScript to present my work.",
+        btn_project: "View Project",
         contact_title: "Contact <span>me</span>",
         ph_name: "Your name",
         ph_email: "Your email",
@@ -167,7 +189,9 @@ const translations = {
         ph_subject: "Subject",
         ph_message: "Your message...",
         btn_send: "Send",
+        footer_faq: "FAQ",
         footer_copy: "© 2026 LS4YEDTECH · GBADAMASSI El-sayed",
+        stats_title_span: "Statistics",
         stats_day: "Yesterday",
         stats_week: "7 days",
         stats_month: "This month",
@@ -191,6 +215,13 @@ const translations = {
         dev_intro: "Meine persönlichen Projekte rund um Android, Linux und Windows.",
         dev_title: "Entwicklung und <span>Automatisierung</span>",
         btn_work: "Meine Arbeiten ansehen",
+        hero_dev: "Ich entwickle auch Android-Apps, Automatisierungen und Linux-Skripte →",
+        nav_dev: "Entwicklung",
+        digital_desc: "Neben meiner technischen Arbeit entwerfe und erprobe ich digitale Projekte: Android-Apps, Automatisierung und Linux-Skripte.",
+        digital_title: "Digitale <span>Projekte</span>",
+        sk_b: "Entwicklung & Automatisierung",
+        sk_a: "Geräte & Systeme",
+        skills_title: "Meine <span>Kompetenzen</span>",
         srv6_desc: "Solarmodule, Wechselrichter und Batterien.",
         srv6_title: "Solarenergie",
         srv5_desc: "Elektroinstallationen, Verkabelung und Anschlüsse.",
@@ -198,9 +229,13 @@ const translations = {
         srv4_desc: "Überwachungskameras, Zutrittskontrolle, Biometrie und Elektrozäune.",
         srv4_title: "Sicherheitstechnik",
         domains_title: "Meine <span>Leistungen</span>",
+        nav_skills: "Kompetenzen",
         home_title: "Willkommen in meinem <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Vielseitiger Techniker",
+        home_desc: "Techniker in Lomé, Togo.",
+        btn_hire: "Einstellen",
         about_title: "Über <span>mich</span>",
+        about_title_span: "mich",
         about_desc: "Ich bin <strong>GBADAMASSI El-sayed</strong>, ein vielseitiger Techniker in Lomé, Togo. <strong>LS4YEDTECH</strong> ist meine persönliche Marke: Unter diesem Namen zeige ich meine Arbeit.",
         btn_readmore: "Meine Leistungen",
         srv1_title: "Computer",
@@ -222,6 +257,7 @@ const translations = {
         proj5_desc: "Fusionsspleißen von Glasfasern.",
         proj6_title: "Diese Portfolio-Website",
         proj6_desc: "Entwurf dieses Portfolios mit HTML, CSS und JavaScript, um meine Arbeit zu zeigen.",
+        btn_project: "Projekt ansehen",
         contact_title: "Kontakt <span>aufnehmen</span>",
         ph_name: "Ihr Name",
         ph_email: "Ihre E-Mail",
@@ -229,7 +265,9 @@ const translations = {
         ph_subject: "Betreff",
         ph_message: "Ihre Nachricht...",
         btn_send: "Senden",
+        footer_faq: "FAQ",
         footer_copy: "© 2026 LS4YEDTECH · GBADAMASSI El-sayed",
+        stats_title_span: "Statistiken",
         stats_day: "Gestern",
         stats_week: "7 Tage",
         stats_month: "Dieser Monat",
@@ -237,32 +275,48 @@ const translations = {
     }
 };
 
+// ==========================================================================
+// FONCTION D'APPLICATION DES TRADUCTIONS
+// ==========================================================================
 function applyLanguage(lang) {
     const t = translations[lang];
     if (!t) return;
 
+    // Textes classiques
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (t[key] !== undefined) el.innerHTML = t[key];
+        if (t[key] !== undefined) {
+            el.innerHTML = t[key];
+        }
     });
 
+    // Placeholders des inputs
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
-        if (t[key] !== undefined) el.placeholder = t[key];
+        if (t[key] !== undefined) {
+            el.placeholder = t[key];
+        }
     });
 
+    // Value du bouton submit
     document.querySelectorAll('[data-i18n-value]').forEach(el => {
         const key = el.getAttribute('data-i18n-value');
-        if (t[key] !== undefined) el.value = t[key];
+        if (t[key] !== undefined) {
+            el.value = t[key];
+        }
     });
 
+    // Mettre à jour l'attribut lang du HTML
     document.documentElement.lang = lang;
+
+    // Sauvegarder le choix
     localStorage.setItem('lang', lang);
 }
 
 // ==========================================================================
-// SON DE CLIC (capture: true pour fonctionner même avec menu/langue)
+// SON DE CLIC
 // ==========================================================================
+// Réglages du son : CLICK_SOUND = false pour le couper, SOUND_ON = éléments qui font du bruit
 const CLICK_SOUND = true;
 const SOUND_ON = '.btn, .gradient-btn, input[type="submit"], .navbar a, #menu-icon, .lang-selected, .lang-dropdown li';
 
@@ -273,77 +327,12 @@ document.addEventListener('click', (e) => {
     if (!CLICK_SOUND || !e.target.closest(SOUND_ON)) return;
     clickSound.currentTime = 0;
     clickSound.play().catch(() => {});
-}, { capture: true });
-
-// ==========================================================================
-// SÉLECTEUR DE LANGUE & FERMETURE AUX CLICS EXTÉRIEURS
-// ==========================================================================
-const langSwitcher = document.getElementById('lang-switcher');
-const langSelected = langSwitcher?.querySelector('.lang-selected');
-const langItems = langSwitcher?.querySelectorAll('.lang-dropdown li') || [];
-
-const flagMap = {
-    fr: { img: 'https://flagcdn.com/w20/fr.png', label: 'FR' },
-    en: { img: 'https://flagcdn.com/w20/gb.png', label: 'EN' },
-    de: { img: 'https://flagcdn.com/w20/de.png', label: 'DE' }
-};
-
-function updateSelectedFlag(lang) {
-    if (!langSelected || !flagMap[lang]) return;
-    const f = flagMap[lang];
-    langSelected.innerHTML = `
-        <img src="${f.img}" alt="${f.label}" class="flag-img">
-        <span>${f.label}</span>
-        <i class="bx bx-chevron-down"></i>
-    `;
-}
-
-if (langSwitcher && langSelected) {
-    const toggleLangMenu = () => {
-        closeMenu();
-        const isOpen = langSwitcher.classList.toggle('open');
-        langSelected.setAttribute('aria-expanded', String(isOpen));
-    };
-
-    langSelected.addEventListener('click', toggleLangMenu);
-    langSelected.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleLangMenu();
-        }
-    });
-
-    langItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const lang = item.getAttribute('data-lang');
-            applyLanguage(lang);
-            updateSelectedFlag(lang);
-            langSwitcher.classList.remove('open');
-            langSelected.setAttribute('aria-expanded', 'false');
-        });
-    });
-}
-
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.navbar, #menu-icon')) closeMenu();
-    if (langSwitcher && !e.target.closest('#lang-switcher')) {
-        langSwitcher.classList.remove('open');
-        langSelected?.setAttribute('aria-expanded', 'false');
-    }
 });
 
-const savedLang = localStorage.getItem('lang');
-const initialLang = translations[savedLang] ? savedLang : 'fr';
-updateSelectedFlag(initialLang);
-applyLanguage(initialLang);
-
 // ==========================================================================
-// STATISTIQUES GOATCOUNTER (animation déclenchée à l'affichage)
+// STATISTIQUES GOATCOUNTER
 // ==========================================================================
 const GOAT_CODE = 'ls4yed';
-let statsValues = null;
-let statsAnimated = false;
-let statsVisible = false;
 
 function formatDate(date) {
     const y = date.getFullYear();
@@ -352,6 +341,7 @@ function formatDate(date) {
     return `${y}-${m}-${d}`;
 }
 
+// GoatCounter : /counter/TOTAL.json = total du site, avec ?start=...&end=... (AAAA-MM-JJ) pour une période
 async function fetchCount(start, end) {
     const params = new URLSearchParams();
     if (start) params.set('start', formatDate(start));
@@ -367,74 +357,79 @@ async function fetchCount(start, end) {
     return '--';
 }
 
-function countUp(id, val, animate = true) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const n = parseInt(String(val).replace(/\D/g, ''), 10);
-    if (!animate || !motion || isNaN(n)) {
-        el.textContent = val;
-        return;
-    }
-    const t0 = performance.now();
-    const dur = 1300;
-    (function step(now) {
-        const p = Math.min((now - t0) / dur, 1);
-        el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-        else el.textContent = val;
-    })(t0);
-}
-
-function renderStats() {
-    if (!statsValues) return;
-    const shouldAnimate = statsVisible && !statsAnimated;
-    if (shouldAnimate) statsAnimated = true;
-
-    countUp('visitors-day', statsValues.day, shouldAnimate);
-    countUp('visitors-week', statsValues.week, shouldAnimate);
-    countUp('visitors-month', statsValues.month, shouldAnimate);
-    countUp('visitors-total', statsValues.total, shouldAnimate);
-}
-
 async function fetchStats() {
     const today = new Date();
     const daysAgo = n => { const d = new Date(today); d.setDate(d.getDate() - n); return d; };
     const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
     const num = v => parseInt(String(v).replace(/\D/g, ''), 10);
 
+    // On ne demande que la date de début : "Hier" = visites depuis hier - visites depuis aujourd'hui
     const [sinceYesterday, sinceToday, week, month, total] = await Promise.all([
-        fetchCount(daysAgo(1)),
-        fetchCount(today),
-        fetchCount(daysAgo(7)),
-        fetchCount(monthStart),
-        fetchCount()
+        fetchCount(daysAgo(1)), fetchCount(today), fetchCount(daysAgo(7)), fetchCount(monthStart), fetchCount()
     ]);
+    const day = (isNaN(num(sinceYesterday)) || isNaN(num(sinceToday))) ? '--' : Math.max(0, num(sinceYesterday) - num(sinceToday));
 
-    const day = (isNaN(num(sinceYesterday)) || isNaN(num(sinceToday)))
-        ? '--'
-        : Math.max(0, num(sinceYesterday) - num(sinceToday));
-
-    statsValues = { day, week, month, total };
-    renderStats();
+    countUp('visitors-day', day);
+    countUp('visitors-week', week);
+    countUp('visitors-month', month);
+    countUp('visitors-total', total);
 }
 
-const statsSection = document.getElementById('stats');
-if (statsSection) {
-    const statsIO = new IntersectionObserver((entries) => {
-        if (entries.some(e => e.isIntersecting)) {
-            statsVisible = true;
-            renderStats();
-            statsIO.disconnect();
-        }
-    }, { threshold: 0.2 });
-    statsIO.observe(statsSection);
-}
-
+// Lancer au chargement et actualiser toutes les 5 minutes
 fetchStats();
 setInterval(fetchStats, 300000);
 
 // ==========================================================================
-// IMAGES DES PROJETS
+// INITIALISATION DU SÉLECTEUR DE LANGUE CUSTOM
+// ==========================================================================
+const langSwitcher = document.getElementById('lang-switcher');
+const langSelected = langSwitcher.querySelector('.lang-selected');
+const langItems = langSwitcher.querySelectorAll('.lang-dropdown li');
+
+const flagMap = {
+    fr: { img: 'https://flagcdn.com/w20/fr.png', label: 'FR' },
+    en: { img: 'https://flagcdn.com/w20/gb.png', label: 'EN' },
+    de: { img: 'https://flagcdn.com/w20/de.png', label: 'DE' }
+};
+
+function updateSelectedFlag(lang) {
+    const f = flagMap[lang];
+    langSelected.innerHTML = `
+        <img src="${f.img}" alt="${f.label}" class="flag-img">
+        <span>${f.label}</span>
+        <i class="bx bx-chevron-down"></i>
+    `;
+}
+
+// Toggle dropdown
+langSelected.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeMenu();
+    langSwitcher.classList.toggle('open');
+});
+
+// Fermer si clic dehors
+document.addEventListener('click', () => {
+    langSwitcher.classList.remove('open');
+});
+
+// Choisir une langue
+langItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const lang = item.getAttribute('data-lang');
+        applyLanguage(lang);
+        updateSelectedFlag(lang);
+        langSwitcher.classList.remove('open');
+    });
+});
+
+// Charger la langue sauvegardée ou FR par défaut
+const savedLang = localStorage.getItem('lang') || 'fr';
+updateSelectedFlag(savedLang);
+applyLanguage(savedLang);
+
+// ==========================================================================
+// IMAGES DES PROJETS (activées / désactivées par SHOW_PROJECT_IMAGES)
 // ==========================================================================
 if (SHOW_PROJECT_IMAGES) {
     document.querySelectorAll('.project-visual').forEach(v => {
@@ -444,115 +439,89 @@ if (SHOW_PROJECT_IMAGES) {
 }
 
 // ==========================================================================
-// ICÔNES 3D
+// ICÔNES 3D : quelques couches empilées (volume) qui se balancent
 // ==========================================================================
 document.querySelectorAll('.icon3d').forEach(el => {
-    const ic = el.dataset.icon;
-    const front = el.dataset.front || '#f0a15a';
+    const ic = el.dataset.icon, front = el.dataset.front || '#f0a15a';
     const n = el.closest('.orbit, .stat-card') ? 3 : 5;
     const step = 12 / (n - 1);
     const layers = Array.from({ length: n }, (_, k) =>
-        `<i class="bx ${ic}" style="transform:translateZ(${(-k * step).toFixed(1)}px);color:color-mix(in srgb, ${front}, #2a1408 ${Math.round(k * 80 / (n - 1))}%)"></i>`
-    ).join('');
+        `<i class="bx ${ic}" style="transform:translateZ(${(-k * step).toFixed(1)}px);color:color-mix(in srgb, ${front}, #2a1408 ${Math.round(k * 80 / (n - 1))}%)"></i>`).join('');
     el.innerHTML = `<div class="i3" style="animation-delay:${-(Math.random() * 4).toFixed(2)}s">${layers}</div>`;
 });
 
 // ==========================================================================
 // APPARITION AU DÉFILEMENT
 // ==========================================================================
-if (motion) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const el = en.target;
-        el.classList.add('in');
-        io.unobserve(el);
-        setTimeout(() => {
-            el.classList.remove('reveal', 'in');
-            el.style.transitionDelay = '';
-        }, 1700);
-    }), { threshold: 0.12 });
-
-    document.querySelectorAll('.heading, .section-intro, .about-img, .about-content, .service-box, .dev-card, .project-card, .stat-card, .contact form').forEach(el => {
-        el.classList.add('reveal');
-        el.style.transitionDelay = ((Array.prototype.indexOf.call(el.parentNode.children, el) % 6) * 0.1) + 's';
-        io.observe(el);
-    });
-}
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    el.classList.add('in');
+    io.unobserve(el);
+    setTimeout(() => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; }, 1700);
+}), { threshold: 0.12 });
+document.querySelectorAll('.heading, .section-intro, .about-img, .about-content, .service-box, .dev-card, .project-card, .stat-card, .contact form').forEach(el => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = ((Array.prototype.indexOf.call(el.parentNode.children, el) % 6) * 0.1) + 's';
+    io.observe(el);
+});
 
 // ==========================================================================
-// INCLINAISON 3D DES CARTES (souris uniquement)
+// INCLINAISON 3D DES CARTES (souris ou doigt)
 // ==========================================================================
-if (motion) {
-    document.querySelectorAll('.service-box, .project-card, .dev-card, .stat-card').forEach(card => {
-        let raf = 0, rect = null, ex = 0, ey = 0;
-
-        card.addEventListener('pointerenter', e => {
-            if (e.pointerType !== 'mouse') return;
-            rect = card.getBoundingClientRect();
-            card.classList.add('tilting');
+document.querySelectorAll('.service-box, .project-card, .dev-card, .stat-card').forEach(card => {
+    let raf = 0, rect = null, ex = 0, ey = 0;
+    card.addEventListener('pointerenter', () => { rect = card.getBoundingClientRect(); card.classList.add('tilting'); });
+    card.addEventListener('pointermove', e => {
+        ex = e.clientX; ey = e.clientY;
+        if (raf || !rect) return;
+        raf = requestAnimationFrame(() => {
+            raf = 0;
+            if (!rect) return;
+            const x = (ex - rect.left) / rect.width - 0.5, y = (ey - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(80rem) rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) scale(1.02)`;
         });
-
-        card.addEventListener('pointermove', e => {
-            if (e.pointerType !== 'mouse' || !rect) return;
-            ex = e.clientX;
-            ey = e.clientY;
-            if (raf) return;
-            raf = requestAnimationFrame(() => {
-                raf = 0;
-                if (!rect) return;
-                const x = (ex - rect.left) / rect.width - 0.5;
-                const y = (ey - rect.top) / rect.height - 0.5;
-                card.style.transform = `perspective(80rem) rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) scale(1.02)`;
-            });
-        });
-
-        ['pointerleave', 'pointercancel'].forEach(ev => card.addEventListener(ev, () => {
-            rect = null;
-            card.style.transform = '';
-            card.classList.remove('tilting');
-        }));
     });
-}
+    ['pointerleave', 'pointercancel'].forEach(ev => card.addEventListener(ev, () => {
+        rect = null; card.style.transform = ''; card.classList.remove('tilting');
+    }));
+});
 
 // ==========================================================================
-// TEXTE QUI S'ÉCRIT (accueil)
+// TEXTE QUI S'ÉCRIT (accueil) : les domaines défilent
 // ==========================================================================
 const typedEl = document.getElementById('typed');
 let tIdx = 0, tPos = 0, tDel = false;
-
 function typeLoop() {
-    if (!typedEl) return;
     const dict = translations[document.documentElement.lang] || translations.fr;
     const words = ['srv1_title', 'srv2_title', 'srv3_title', 'srv4_title', 'srv5_title', 'srv6_title'].map(k => dict[k]);
     const word = words[tIdx % words.length];
-
-    if (!motion) {
-        typedEl.textContent = word;
-        tIdx++;
-        setTimeout(typeLoop, 2500);
-        return;
-    }
-
-    tPos = Math.min(tPos, word.length);
+    if (!motion) { typedEl.textContent = word; tIdx++; setTimeout(typeLoop, 2500); return; }
     tPos += tDel ? -1 : 1;
-    tPos = Math.max(0, Math.min(tPos, word.length));
     typedEl.textContent = word.slice(0, tPos);
-
     let delay = tDel ? 35 : 75;
-    if (!tDel && tPos >= word.length) {
-        tDel = true;
-        delay = 1500;
-    } else if (tDel && tPos <= 0) {
-        tDel = false;
-        tIdx++;
-        delay = 350;
-    }
+    if (!tDel && tPos >= word.length) { tDel = true; delay = 1500; }
+    else if (tDel && tPos <= 0) { tDel = false; tIdx++; delay = 350; }
     setTimeout(typeLoop, delay);
 }
 typeLoop();
 
 // ==========================================================================
-// ARRIÈRE-PLAN ANIMÉ
+// COMPTEURS QUI S'INCRÉMENTENT (statistiques)
+// ==========================================================================
+function countUp(id, val) {
+    const el = document.getElementById(id), n = parseInt(String(val).replace(/\D/g, ''), 10);
+    if (!motion || isNaN(n)) { el.textContent = val; return; }
+    const t0 = performance.now(), dur = 1300;
+    (function step(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step); else el.textContent = val;
+    })(t0);
+}
+
+// ==========================================================================
+// ARRIÈRE-PLAN ANIMÉ : réseau de points reliés (léger, en pause pendant le défilement)
 // ==========================================================================
 (function () {
     const c = document.getElementById('bg-canvas');
@@ -567,19 +536,16 @@ typeLoop();
     window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
 
     function resize() {
+        // on ignore les changements de hauteur seuls (barre d'adresse du téléphone qui apparaît / disparaît)
         if (w && innerWidth === w && innerHeight <= h) return;
-        w = innerWidth;
-        h = Math.max(innerHeight, h);
-        c.width = w;
-        c.height = h;
+        w = innerWidth; h = Math.max(innerHeight, h);
+        c.width = w; c.height = h;
         c.style.height = h + 'px';
         const n = Math.min(55, Math.round(w * h / 17000));
         if (pts.length !== n) {
             pts = Array.from({ length: n }, () => ({
-                x: Math.random() * w,
-                y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 1.1,
-                vy: (Math.random() - 0.5) * 1.1
+                x: Math.random() * w, y: Math.random() * h,
+                vx: (Math.random() - .5) * 1.1, vy: (Math.random() - .5) * 1.1
             }));
         }
         draw();
@@ -587,30 +553,24 @@ typeLoop();
 
     function draw() {
         ctx.clearRect(0, 0, w, h);
-        if (motion) {
-            for (const p of pts) {
-                p.x += p.vx;
-                p.y += p.vy;
-                const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy);
-                if (d < PTR && d > 1) { p.x += dx / d * 0.7; p.y += dy / d * 0.7; }
-                if (p.x < 0 || p.x > w) p.vx *= -1;
-                if (p.y < 0 || p.y > h) p.vy *= -1;
-            }
+        for (const p of pts) {
+            p.x += p.vx; p.y += p.vy;
+            const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy);
+            if (d < PTR && d > 1) { p.x += dx / d * 0.7; p.y += dy / d * 0.7; }
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
         }
-
         const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
         ctx.fillStyle = 'rgba(236,140,70,.5)';
         ctx.beginPath();
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i];
-            ctx.moveTo(a.x + 2, a.y);
-            ctx.arc(a.x, a.y, 2, 0, 6.283);
+            ctx.moveTo(a.x + 2, a.y); ctx.arc(a.x, a.y, 2, 0, 6.283);
             for (let j = i + 1; j < pts.length; j++) {
                 const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
                 if (d < LINK) {
                     const lv = Math.min(3, Math.floor((1 - d / LINK) * 4));
-                    paths[lv].moveTo(a.x, a.y);
-                    paths[lv].lineTo(b.x, b.y);
+                    paths[lv].moveTo(a.x, a.y); paths[lv].lineTo(b.x, b.y);
                 }
             }
         }
@@ -619,33 +579,22 @@ typeLoop();
             ctx.strokeStyle = `rgba(226, 123, 54,${(0.07 + l * 0.07).toFixed(2)})`;
             ctx.stroke(paths[l]);
         }
-        if (motion && ptr.x > 0) {
+        if (ptr.x > 0) {
             ctx.strokeStyle = 'rgba(240,170,100,.35)';
             ctx.beginPath();
-            for (const a of pts) {
-                if (Math.hypot(a.x - ptr.x, a.y - ptr.y) < PTR) {
-                    ctx.moveTo(a.x, a.y);
-                    ctx.lineTo(ptr.x, ptr.y);
-                }
-            }
+            for (const a of pts) if (Math.hypot(a.x - ptr.x, a.y - ptr.y) < PTR) { ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); }
             ctx.stroke();
         }
     }
 
     function loop(now) {
-        if (document.hidden || !motion) { running = false; return; }
+        if (document.hidden) { running = false; return; }
         requestAnimationFrame(loop);
-        if (now - last < FRAME || now - lastScroll < 150) return;
+        if (now - last < FRAME || now - lastScroll < 150) return;   // 30 i/s max, pause pendant le défilement
         last = now;
         draw();
     }
-
-    window.startBg = function () {
-        if (motion && !running) {
-            running = true;
-            requestAnimationFrame(loop);
-        }
-    };
+    window.startBg = function () { if (!running) { running = true; requestAnimationFrame(loop); } };
 
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', window.startBg);
@@ -656,8 +605,5 @@ typeLoop();
 // ==========================================================================
 // ANIMATIONS EN PAUSE QUAND L'ÉLÉMENT N'EST PAS À L'ÉCRAN
 // ==========================================================================
-const pauseIO = new IntersectionObserver(
-    es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)),
-    { rootMargin: '120px' }
-);
+const pauseIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px' });
 document.querySelectorAll('.icon3d, .cube-scene, .home-img').forEach(el => pauseIO.observe(el));
