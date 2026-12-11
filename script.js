@@ -14,10 +14,24 @@ const motion = true;
 let menuIcon = document.querySelector('#menu-icon');
 let navbar = document.querySelector('.navbar');
 
-menuIcon.onclick = () => {
+function closeMenu() {
+    menuIcon.classList.remove('bx-x');
+    navbar.classList.remove('active');
+}
+
+menuIcon.onclick = (e) => {
+    e.stopPropagation();
+    const sw = document.getElementById('lang-switcher');
+    if (sw) sw.classList.remove('open');
     menuIcon.classList.toggle('bx-x');
     navbar.classList.toggle('active');
 };
+
+// Clic en dehors du menu (zone vide, autre bouton...) : le menu se ferme
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.navbar, #menu-icon')) closeMenu();
+});
+window.addEventListener('scroll', () => { if (navbar.classList.contains('active')) closeMenu(); }, { passive: true });
 
 let navLinks = document.querySelectorAll('.navbar a');
 navLinks.forEach(link => {
@@ -34,18 +48,21 @@ const translations = {
     fr: {
         nav_home: "Accueil",
         nav_about: "À propos",
-        nav_services: "Domaines",
-        nav_projects: "Projets",
+        nav_services: "Services",
+        nav_projects: "Travaux",
         nav_contact: "Contact",
-        dv3_d: "Création et utilisation de scripts Shell pour automatiser des tâches sous Linux.",
+        stats_title: "Visites du <span>site</span>",
+        proj_intro: "Quelques travaux pratiques que j'ai réalisés.",
+        btn_contact: "Me contacter",
+        dv3_d: "J'écris des scripts Shell pour automatiser des tâches sous Linux.",
         dv3_t: "Scripts Linux",
-        dv2_d: "Mise en place de tâches et de scénarios automatisés sur Android.",
+        dv2_d: "Je programme des tâches qui se lancent toutes seules sur Android.",
         dv2_t: "Automatisation Android",
-        dv1_d: "Conception, prototypes et tests d'applications Android, avec Kotlin et Flutter.",
+        dv1_d: "Je crée et je teste des applications Android avec Kotlin et Flutter.",
         dv1_t: "Applications Android",
         dev_intro: "Mes projets personnels autour d'Android et de Linux.",
-        dev_title: "Développement & <span>Automatisation</span>",
-        btn_work: "Mes réalisations",
+        dev_title: "Développement et <span>automatisation</span>",
+        btn_work: "Voir mes travaux",
         hero_dev: "Je conçois aussi des applications Android, de l'automatisation et des scripts Linux →",
         nav_dev: "Développement",
         digital_desc: "En parallèle de mes activités techniques, je conçois et expérimente des projets numériques : applications Android, automatisation et scripts Linux.",
@@ -53,51 +70,51 @@ const translations = {
         sk_b: "Développement & automatisation",
         sk_a: "Équipements & systèmes",
         skills_title: "Mes <span>Compétences</span>",
-        srv6_desc: "Panneaux solaires, onduleurs, batteries et installations photovoltaïques.",
-        srv6_title: "Énergie Photovoltaïque",
-        srv5_desc: "Installations électriques du bâtiment, câblage et raccordements.",
-        srv5_title: "Électricité Bâtiment",
-        srv4_desc: "Vidéosurveillance (IP, analogique, DVR/NVR, PTZ), contrôle d'accès, biométrie, clôtures électriques.",
-        srv4_title: "Sécurité Électronique",
-        domains_title: "Domaines d'activité",
+        srv6_desc: "Panneaux solaires, onduleurs et batteries.",
+        srv6_title: "Énergie solaire",
+        srv5_desc: "Installations électriques, câblage et raccordements.",
+        srv5_title: "Électricité bâtiment",
+        srv4_desc: "Caméras de surveillance, contrôle d'accès, biométrie et clôtures électriques.",
+        srv4_title: "Sécurité électronique",
+        domains_title: "Mes <span>services</span>",
         nav_skills: "Compétences",
         home_title: "Bienvenue sur mon <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Technicien polyvalent",
         home_desc: "Technicien basé à Lomé, au Togo.",
         btn_hire: "M'embaucher",
-        about_title: "À propos de <span>Moi</span>",
+        about_title: "À propos de <span>moi</span>",
         about_title_span: "Moi",
-        about_desc: "Je suis <strong>GBADAMASSI El-sayed</strong>, technicien polyvalent basé à Lomé (Togo). <strong>LS4YEDTECH</strong> est ma marque personnelle : elle regroupe mes activités, mes interventions et mes projets.",
-        btn_readmore: "En savoir plus",
-        srv1_title: "Informatique & Maintenance",
-        srv1_desc: "Maintenance matérielle et logicielle, diagnostic et dépannage, installation de Windows et Linux.",
-        srv2_title: "Réseaux & Wi-Fi",
-        srv2_desc: "Réseaux locaux, routeurs et points d'accès Wi-Fi, équipements Ubiquiti, MikroTik et TP-Link.",
-        srv3_title: "Télécoms & Fibre Optique",
-        srv3_desc: "Préparation et raccordement de fibres, soudure par fusion, notions FTTH.",
-        projects_title: "Mes <span>Projets</span>",
-        proj1_title: "Diagnostic & Réparation PC",
-        proj1_desc: "Identification et résolution de pannes matérielles sur des ordinateurs de bureau et portables : remplacement de composants, nettoyage, tests de stabilité.",
-        proj2_title: "Installation OS Windows & Linux",
-        proj2_desc: "Installation et configuration complète de systèmes d'exploitation Windows 10/11 et distributions Linux, partitionnement de disque et paramétrage post-installation.",
-        proj3_title: "Câblage Réseau RJ45",
-        proj3_desc: "Réalisation de câbles réseau droits et croisés RJ45, raccordement de prises murales et test de continuité avec un testeur de câble réseau.",
-        proj4_title: "Configuration Réseau Local (LAN)",
-        proj4_desc: "Mise en place d'un réseau local : configuration des adresses IP, connexion de plusieurs postes, partage de ressources et test de connectivité.",
-        proj5_title: "Fibre Optique",
-        proj5_desc: "Types de fibres, connecteurs, raccordement et mesures de puissance optique.",
-        proj6_title: "Portfolio Web Personnel",
-        proj6_desc: "Conception et développement de ce portfolio en HTML, CSS et JavaScript pour présenter mon parcours, mes compétences et mes réalisations.",
+        about_desc: "Je suis <strong>GBADAMASSI El-sayed</strong>, technicien polyvalent à Lomé, au Togo. <strong>LS4YEDTECH</strong> est ma marque personnelle : c'est le nom sous lequel je présente mon travail.",
+        btn_readmore: "Voir mes services",
+        srv1_title: "Informatique",
+        srv1_desc: "Réparation d'ordinateurs, installation de Windows et de Linux, dépannage.",
+        srv2_title: "Réseaux et Wi-Fi",
+        srv2_desc: "Installation de réseaux locaux et Wi-Fi, avec du matériel Ubiquiti, MikroTik et TP-Link.",
+        srv3_title: "Télécoms et fibre optique",
+        srv3_desc: "Préparation, soudure et raccordement de fibres optiques.",
+        projects_title: "Mes <span>travaux</span>",
+        proj1_title: "Réparation d'ordinateurs",
+        proj1_desc: "Je trouve la panne, je répare ou je remplace la pièce, puis je teste que tout fonctionne.",
+        proj2_title: "Installation de Windows et Linux",
+        proj2_desc: "J'installe le système, je prépare le disque et je règle les paramètres de départ.",
+        proj3_title: "Câbles réseau RJ45",
+        proj3_desc: "Je fabrique des câbles réseau, je branche des prises murales et je teste le signal.",
+        proj4_title: "Réseau local (LAN)",
+        proj4_desc: "Je relie plusieurs ordinateurs pour qu'ils communiquent et partagent des fichiers.",
+        proj5_title: "Fibre optique",
+        proj5_desc: "Je prépare et je raccorde des fibres, puis je mesure la qualité du signal.",
+        proj6_title: "Ce site portfolio",
+        proj6_desc: "J'ai créé ce site en HTML, CSS et JavaScript pour présenter mon travail.",
         btn_project: "Voir le projet",
-        contact_title: "Écrivez-<span>moi</span>",
-        ph_name: "Nom complet",
-        ph_email: "Adresse email",
-        ph_phone: "Numéro de téléphone",
+        contact_title: "Me <span>contacter</span>",
+        ph_name: "Votre nom",
+        ph_email: "Votre e-mail",
+        ph_phone: "Votre téléphone (facultatif)",
         ph_subject: "Sujet",
         ph_message: "Votre message...",
-        btn_send: "Envoyer le message",
+        btn_send: "Envoyer",
         footer_faq: "FAQ",
-        footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | Tous droits réservés",
+        footer_copy: "© 2026 LS4YEDTECH · GBADAMASSI El-sayed",
         stats_title_span: "Site",
         stats_day: "Hier",
         stats_week: "7 jours",
@@ -107,18 +124,21 @@ const translations = {
     en: {
         nav_home: "Home",
         nav_about: "About",
-        nav_services: "Expertise",
-        nav_projects: "Projects",
+        nav_services: "Services",
+        nav_projects: "Work",
         nav_contact: "Contact",
-        dv3_d: "Writing and using Shell scripts to automate tasks on Linux.",
-        dv3_t: "Linux Scripts",
-        dv2_d: "Setting up automated tasks and scenarios on Android.",
-        dv2_t: "Android Automation",
-        dv1_d: "Design, prototypes and testing of Android apps, with Kotlin and Flutter.",
-        dv1_t: "Android Apps",
+        stats_title: "Site <span>visits</span>",
+        proj_intro: "A few hands-on jobs I have done.",
+        btn_contact: "Contact me",
+        dv3_d: "I write Shell scripts to automate tasks on Linux.",
+        dv3_t: "Linux scripts",
+        dv2_d: "I set up tasks that run by themselves on Android.",
+        dv2_t: "Android automation",
+        dv1_d: "I build and test Android apps with Kotlin and Flutter.",
+        dv1_t: "Android apps",
         dev_intro: "My personal projects around Android and Linux.",
-        dev_title: "Development & <span>Automation</span>",
-        btn_work: "My work",
+        dev_title: "Development and <span>automation</span>",
+        btn_work: "See my work",
         hero_dev: "I also build Android apps, automation and Linux scripts →",
         nav_dev: "Development",
         digital_desc: "Alongside my technical work, I design and experiment with digital projects: Android apps, automation and Linux scripts.",
@@ -126,51 +146,51 @@ const translations = {
         sk_b: "Development & automation",
         sk_a: "Equipment & systems",
         skills_title: "My <span>Skills</span>",
-        srv6_desc: "Solar panels, inverters, batteries and photovoltaic installations.",
-        srv6_title: "Photovoltaic Energy",
-        srv5_desc: "Building electrical installations, wiring and connections.",
-        srv5_title: "Building Electrical Work",
-        srv4_desc: "CCTV (IP, analog, DVR/NVR, PTZ), access control, biometrics, electric fences.",
-        srv4_title: "Electronic Security",
-        domains_title: "Fields of work",
+        srv6_desc: "Solar panels, inverters and batteries.",
+        srv6_title: "Solar energy",
+        srv5_desc: "Electrical installations, wiring and connections.",
+        srv5_title: "Building electrical work",
+        srv4_desc: "Security cameras, access control, biometrics and electric fences.",
+        srv4_title: "Electronic security",
+        domains_title: "My <span>services</span>",
         nav_skills: "Skills",
         home_title: "Welcome to my <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Versatile technician",
         home_desc: "Technician based in Lomé, Togo.",
         btn_hire: "Hire Me",
-        about_title: "About <span>Me</span>",
+        about_title: "About <span>me</span>",
         about_title_span: "Me",
-        about_desc: "I am <strong>GBADAMASSI El-sayed</strong>, a versatile technician based in Lomé (Togo). <strong>LS4YEDTECH</strong> is my personal brand: it brings together my activities, interventions and projects.",
-        btn_readmore: "Read More",
-        srv1_title: "IT & Maintenance",
-        srv1_desc: "Hardware and software maintenance, diagnosis and troubleshooting, Windows and Linux installation.",
-        srv2_title: "Networks & Wi-Fi",
-        srv2_desc: "Local networks, routers and Wi-Fi access points, Ubiquiti, MikroTik and TP-Link equipment.",
-        srv3_title: "Telecoms & Fiber Optics",
-        srv3_desc: "Fiber preparation and connection, fusion splicing, FTTH basics.",
-        projects_title: "My <span>Projects</span>",
-        proj1_title: "PC Diagnosis & Repair",
-        proj1_desc: "Identification and resolution of hardware faults on desktops and laptops: component replacement, cleaning, stability testing.",
-        proj2_title: "OS Installation: Windows & Linux",
-        proj2_desc: "Full installation and configuration of Windows 10/11 and Linux distributions, disk partitioning and post-installation setup.",
-        proj3_title: "RJ45 Network Cabling",
-        proj3_desc: "Creating straight and crossover RJ45 cables, wall socket wiring and continuity testing with a cable tester.",
-        proj4_title: "Local Area Network (LAN) Setup",
-        proj4_desc: "Setting up a local network: IP address configuration, connecting multiple workstations, resource sharing and connectivity testing.",
-        proj5_title: "Fiber Optics",
-        proj5_desc: "Fiber types, connectors, splicing and optical power measurements.",
-        proj6_title: "Personal Web Portfolio",
-        proj6_desc: "Design and development of this portfolio in HTML, CSS and JavaScript to showcase my background, technical skills and achievements.",
+        about_desc: "I am <strong>GBADAMASSI El-sayed</strong>, a versatile technician in Lomé, Togo. <strong>LS4YEDTECH</strong> is my personal brand: it is the name under which I present my work.",
+        btn_readmore: "See my services",
+        srv1_title: "Computers",
+        srv1_desc: "Computer repair, Windows and Linux installation, troubleshooting.",
+        srv2_title: "Networks and Wi-Fi",
+        srv2_desc: "Setting up local networks and Wi-Fi, with Ubiquiti, MikroTik and TP-Link equipment.",
+        srv3_title: "Telecoms and fiber optics",
+        srv3_desc: "Preparing, splicing and connecting optical fibers.",
+        projects_title: "My <span>work</span>",
+        proj1_title: "Computer repair",
+        proj1_desc: "I find the fault, repair or replace the part, then test that everything works.",
+        proj2_title: "Windows and Linux installation",
+        proj2_desc: "I install the system, prepare the disk and set the first settings.",
+        proj3_title: "RJ45 network cables",
+        proj3_desc: "I make network cables, connect wall sockets and test the signal.",
+        proj4_title: "Local network (LAN)",
+        proj4_desc: "I connect several computers so they can talk to each other and share files.",
+        proj5_title: "Fiber optics",
+        proj5_desc: "I prepare and connect fibers, then measure the signal quality.",
+        proj6_title: "This portfolio website",
+        proj6_desc: "I built this site with HTML, CSS and JavaScript to present my work.",
         btn_project: "View Project",
-        contact_title: "Write to <span>me</span>",
-        ph_name: "Full Name",
-        ph_email: "Email Address",
-        ph_phone: "Phone Number",
+        contact_title: "Contact <span>me</span>",
+        ph_name: "Your name",
+        ph_email: "Your email",
+        ph_phone: "Your phone (optional)",
         ph_subject: "Subject",
         ph_message: "Your message...",
-        btn_send: "Send Message",
+        btn_send: "Send",
         footer_faq: "FAQ",
-        footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | All Rights Reserved",
+        footer_copy: "© 2026 LS4YEDTECH · GBADAMASSI El-sayed",
         stats_title_span: "Statistics",
         stats_day: "Yesterday",
         stats_week: "7 days",
@@ -180,18 +200,21 @@ const translations = {
     de: {
         nav_home: "Startseite",
         nav_about: "Über mich",
-        nav_services: "Bereiche",
-        nav_projects: "Projekte",
+        nav_services: "Leistungen",
+        nav_projects: "Arbeiten",
         nav_contact: "Kontakt",
-        dv3_d: "Erstellen und Nutzen von Shell-Skripten zur Automatisierung unter Linux.",
+        stats_title: "Besuche der <span>Website</span>",
+        proj_intro: "Einige praktische Arbeiten, die ich gemacht habe.",
+        btn_contact: "Kontakt aufnehmen",
+        dv3_d: "Ich schreibe Shell-Skripte, um Aufgaben unter Linux zu automatisieren.",
         dv3_t: "Linux-Skripte",
-        dv2_d: "Einrichtung automatisierter Aufgaben und Abläufe auf Android.",
+        dv2_d: "Ich richte Aufgaben ein, die auf Android von selbst laufen.",
         dv2_t: "Android-Automatisierung",
-        dv1_d: "Entwurf, Prototypen und Tests von Android-Apps mit Kotlin und Flutter.",
+        dv1_d: "Ich baue und teste Android-Apps mit Kotlin und Flutter.",
         dv1_t: "Android-Apps",
         dev_intro: "Meine persönlichen Projekte rund um Android und Linux.",
-        dev_title: "Entwicklung & <span>Automatisierung</span>",
-        btn_work: "Meine Arbeiten",
+        dev_title: "Entwicklung und <span>Automatisierung</span>",
+        btn_work: "Meine Arbeiten ansehen",
         hero_dev: "Ich entwickle auch Android-Apps, Automatisierungen und Linux-Skripte →",
         nav_dev: "Entwicklung",
         digital_desc: "Neben meiner technischen Arbeit entwerfe und erprobe ich digitale Projekte: Android-Apps, Automatisierung und Linux-Skripte.",
@@ -199,13 +222,13 @@ const translations = {
         sk_b: "Entwicklung & Automatisierung",
         sk_a: "Geräte & Systeme",
         skills_title: "Meine <span>Kompetenzen</span>",
-        srv6_desc: "Solarmodule, Wechselrichter, Batterien und Photovoltaikanlagen.",
-        srv6_title: "Photovoltaik",
-        srv5_desc: "Elektroinstallationen im Gebäude, Verkabelung und Anschlüsse.",
+        srv6_desc: "Solarmodule, Wechselrichter und Batterien.",
+        srv6_title: "Solarenergie",
+        srv5_desc: "Elektroinstallationen, Verkabelung und Anschlüsse.",
         srv5_title: "Gebäudeelektrik",
-        srv4_desc: "Videoüberwachung (IP, analog, DVR/NVR, PTZ), Zutrittskontrolle, Biometrie, Elektrozäune.",
+        srv4_desc: "Überwachungskameras, Zutrittskontrolle, Biometrie und Elektrozäune.",
         srv4_title: "Sicherheitstechnik",
-        domains_title: "Tätigkeitsbereiche",
+        domains_title: "Meine <span>Leistungen</span>",
         nav_skills: "Kompetenzen",
         home_title: "Willkommen in meinem <span>Portfolio</span>",
         home_subtitle: "<span>LS4YEDTECH</span> · Vielseitiger Techniker",
@@ -213,37 +236,37 @@ const translations = {
         btn_hire: "Einstellen",
         about_title: "Über <span>mich</span>",
         about_title_span: "mich",
-        about_desc: "Ich bin <strong>GBADAMASSI El-sayed</strong>, ein vielseitiger Techniker in Lomé (Togo). <strong>LS4YEDTECH</strong> ist meine persönliche Marke: Sie bündelt meine Tätigkeiten, Einsätze und Projekte.",
-        btn_readmore: "Mehr lesen",
-        srv1_title: "IT & Wartung",
-        srv1_desc: "Hardware- und Softwarewartung, Diagnose und Fehlerbehebung, Installation von Windows und Linux.",
-        srv2_title: "Netzwerke & WLAN",
-        srv2_desc: "Lokale Netzwerke, Router und WLAN-Access-Points, Geräte von Ubiquiti, MikroTik und TP-Link.",
-        srv3_title: "Telekom & Glasfaser",
-        srv3_desc: "Vorbereitung und Anschluss von Glasfasern, Fusionsspleißen, FTTH-Grundlagen.",
-        projects_title: "Meine <span>Projekte</span>",
-        proj1_title: "PC-Diagnose & Reparatur",
-        proj1_desc: "Erkennung und Behebung von Hardware-Fehlern an Desktop- und Laptop-Computern: Komponentenaustausch, Reinigung, Stabilitätstests.",
-        proj2_title: "OS-Installation: Windows & Linux",
-        proj2_desc: "Vollständige Installation und Konfiguration von Windows 10/11 und Linux-Distributionen, Festplattenpartitionierung und Einrichtung nach der Installation.",
-        proj3_title: "RJ45-Netzwerkverkabelung",
-        proj3_desc: "Herstellung von geraden und gekreuzten RJ45-Kabeln, Wanddosen-Verdrahtung und Durchgangsprüfung mit einem Kabeltester.",
-        proj4_title: "Lokales Netzwerk (LAN) einrichten",
-        proj4_desc: "Aufbau eines lokalen Netzwerks: IP-Konfiguration, Verbindung mehrerer Arbeitsplätze, Ressourcenteilung und Konnektivitätstests.",
+        about_desc: "Ich bin <strong>GBADAMASSI El-sayed</strong>, ein vielseitiger Techniker in Lomé, Togo. <strong>LS4YEDTECH</strong> ist meine persönliche Marke: Unter diesem Namen zeige ich meine Arbeit.",
+        btn_readmore: "Meine Leistungen",
+        srv1_title: "Computer",
+        srv1_desc: "Computerreparatur, Installation von Windows und Linux, Fehlerbehebung.",
+        srv2_title: "Netzwerke und WLAN",
+        srv2_desc: "Aufbau lokaler Netzwerke und WLAN, mit Geräten von Ubiquiti, MikroTik und TP-Link.",
+        srv3_title: "Telekom und Glasfaser",
+        srv3_desc: "Vorbereiten, Spleißen und Anschließen von Glasfasern.",
+        projects_title: "Meine <span>Arbeiten</span>",
+        proj1_title: "Computerreparatur",
+        proj1_desc: "Ich finde den Fehler, repariere oder tausche das Teil und teste, ob alles läuft.",
+        proj2_title: "Windows- und Linux-Installation",
+        proj2_desc: "Ich installiere das System, bereite die Festplatte vor und stelle die Grundeinstellungen ein.",
+        proj3_title: "RJ45-Netzwerkkabel",
+        proj3_desc: "Ich fertige Netzwerkkabel, schließe Wanddosen an und teste das Signal.",
+        proj4_title: "Lokales Netzwerk (LAN)",
+        proj4_desc: "Ich verbinde mehrere Computer, damit sie miteinander sprechen und Dateien teilen.",
         proj5_title: "Glasfaser",
-        proj5_desc: "Fasertypen, Steckverbinder, Spleißen und optische Leistungsmessungen.",
-        proj6_title: "Persönliches Web-Portfolio",
-        proj6_desc: "Gestaltung und Entwicklung dieses Portfolios in HTML, CSS und JavaScript zur Präsentation meines Werdegangs, meiner Fähigkeiten und Leistungen.",
+        proj5_desc: "Ich bereite Fasern vor, schließe sie an und messe die Signalqualität.",
+        proj6_title: "Diese Portfolio-Website",
+        proj6_desc: "Ich habe diese Seite mit HTML, CSS und JavaScript gebaut, um meine Arbeit zu zeigen.",
         btn_project: "Projekt ansehen",
-        contact_title: "Schreiben Sie <span>mir</span>",
-        ph_name: "Vollständiger Name",
-        ph_email: "E-Mail-Adresse",
-        ph_phone: "Telefonnummer",
+        contact_title: "Kontakt <span>aufnehmen</span>",
+        ph_name: "Ihr Name",
+        ph_email: "Ihre E-Mail",
+        ph_phone: "Ihre Telefonnummer (optional)",
         ph_subject: "Betreff",
         ph_message: "Ihre Nachricht...",
-        btn_send: "Nachricht senden",
+        btn_send: "Senden",
         footer_faq: "FAQ",
-        footer_copy: "© 2026 LS4YEDTECH · G. El-sayed | Alle Rechte vorbehalten",
+        footer_copy: "© 2026 LS4YEDTECH · GBADAMASSI El-sayed",
         stats_title_span: "Statistiken",
         stats_day: "Gestern",
         stats_week: "7 Tage",
@@ -338,13 +361,13 @@ async function fetchStats() {
     const today = new Date();
     const daysAgo = n => { const d = new Date(today); d.setDate(d.getDate() - n); return d; };
     const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+    const num = v => parseInt(String(v).replace(/\D/g, ''), 10);
 
-    const [day, week, month, total] = await Promise.all([
-        fetchCount(daysAgo(1), daysAgo(1)),   // Hier
-        fetchCount(daysAgo(7), today),        // 7 derniers jours
-        fetchCount(monthStart, today),        // Ce mois-ci
-        fetchCount()                          // Total
+    // On ne demande que la date de début : "Hier" = visites depuis hier - visites depuis aujourd'hui
+    const [sinceYesterday, sinceToday, week, month, total] = await Promise.all([
+        fetchCount(daysAgo(1)), fetchCount(today), fetchCount(daysAgo(7)), fetchCount(monthStart), fetchCount()
     ]);
+    const day = (isNaN(num(sinceYesterday)) || isNaN(num(sinceToday))) ? '--' : Math.max(0, num(sinceYesterday) - num(sinceToday));
 
     countUp('visitors-day', day);
     countUp('visitors-week', week);
@@ -381,6 +404,7 @@ function updateSelectedFlag(lang) {
 // Toggle dropdown
 langSelected.addEventListener('click', (e) => {
     e.stopPropagation();
+    closeMenu();
     langSwitcher.classList.toggle('open');
 });
 
@@ -418,11 +442,11 @@ if (SHOW_PROJECT_IMAGES) {
 // ICÔNES 3D : quelques couches empilées (volume) qui se balancent
 // ==========================================================================
 document.querySelectorAll('.icon3d').forEach(el => {
-    const ic = el.dataset.icon, front = el.dataset.front || '#ffa869';
+    const ic = el.dataset.icon, front = el.dataset.front || '#ffa133';
     const n = el.closest('.orbit, .stat-card') ? 3 : 5;
     const step = 12 / (n - 1);
     const layers = Array.from({ length: n }, (_, k) =>
-        `<i class="bx ${ic}" style="transform:translateZ(${(-k * step).toFixed(1)}px);color:color-mix(in srgb, ${front}, #2a0d03 ${Math.round(k * 80 / (n - 1))}%)"></i>`).join('');
+        `<i class="bx ${ic}" style="transform:translateZ(${(-k * step).toFixed(1)}px);color:color-mix(in srgb, ${front}, #2e1200 ${Math.round(k * 80 / (n - 1))}%)"></i>`).join('');
     el.innerHTML = `<div class="i3" style="animation-delay:${-(Math.random() * 4).toFixed(2)}s">${layers}</div>`;
 });
 
@@ -537,7 +561,7 @@ function countUp(id, val) {
             if (p.y < 0 || p.y > h) p.vy *= -1;
         }
         const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
-        ctx.fillStyle = 'rgba(255,120,40,.6)';
+        ctx.fillStyle = 'rgba(255,140,0,.65)';
         ctx.beginPath();
         for (let i = 0; i < pts.length; i++) {
             const a = pts[i];
@@ -552,11 +576,11 @@ function countUp(id, val) {
         }
         ctx.fill();
         for (let l = 0; l < 4; l++) {
-            ctx.strokeStyle = `rgba(234,88,12,${(0.07 + l * 0.07).toFixed(2)})`;
+            ctx.strokeStyle = `rgba(255, 122, 0,${(0.07 + l * 0.07).toFixed(2)})`;
             ctx.stroke(paths[l]);
         }
         if (ptr.x > 0) {
-            ctx.strokeStyle = 'rgba(255,160,80,.35)';
+            ctx.strokeStyle = 'rgba(255,170,60,.4)';
             ctx.beginPath();
             for (const a of pts) if (Math.hypot(a.x - ptr.x, a.y - ptr.y) < PTR) { ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); }
             ctx.stroke();
